@@ -21,18 +21,25 @@ jobs:
         with:
           fetch-depth: 0   # app/build.gradle 会执行 git rev-parse
 
-      # Gradle 6.5 + AGP 4.1.2：用 JDK 11（不要用 17+，会构建失败）
-      - name: Set up JDK 11
+      # sdkmanager 需要 JDK 17+，所以先用 17 安装 Android SDK
+      - name: Set up JDK 17 (for sdkmanager)
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 11
+          java-version: 17
 
       # 项目要求 compileSdk 30 / build-tools 30.0.3
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
           packages: "platforms;android-30 build-tools;30.0.3 platform-tools"
+
+      # Gradle 6.5 + AGP 4.1.2：构建必须用 JDK 11（17+ 会失败）
+      - name: Set up JDK 11 (for Gradle build)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 11
 
       - name: Cache Gradle
         uses: actions/cache@v4
@@ -91,11 +98,16 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 11
+          java-version: 17
 
       - uses: android-actions/setup-android@v3
         with:
           packages: "platforms;android-30 build-tools;30.0.3 platform-tools"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 11
 
       - name: Add google-services.json
         env:
