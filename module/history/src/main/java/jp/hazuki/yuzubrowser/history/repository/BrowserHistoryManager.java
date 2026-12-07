@@ -60,7 +60,7 @@ public class BrowserHistoryManager {
             return;
         SQLiteDatabase db = mOpenHelper.getWritableDatabase();
         if (max_day != 0)
-            db.delete(TABLE_NAME, COLUMN_TIME + " < " + (System.currentTimeMillis() - max_day * 24 * 60 * 60 * 1000), null);
+            db.delete(TABLE_NAME, COLUMN_TIME + " < " + (System.currentTimeMillis() - max_day * 24L * 60 * 60 * 1000), null);
         if (max_count != 0)
             db.execSQL("DELETE FROM " + TABLE_NAME +
                 " WHERE " + COLUMN_ID + " IN" +
@@ -169,7 +169,7 @@ public class BrowserHistoryManager {
 
         SQLiteDatabase db = mOpenHelper.getWritableDatabase();
         if (maxDay != 0)
-            db.delete(TABLE_NAME, COLUMN_TIME + " < " + (System.currentTimeMillis() - maxDay * 24 * 60 * 60 * 1000), null);
+            db.delete(TABLE_NAME, COLUMN_TIME + " < " + (System.currentTimeMillis() - maxDay * 24L * 60 * 60 * 1000), null);
         if (maxCount != 0)
             db.execSQL("DELETE FROM " + TABLE_NAME +
                 " WHERE " + COLUMN_ID + " IN" +
