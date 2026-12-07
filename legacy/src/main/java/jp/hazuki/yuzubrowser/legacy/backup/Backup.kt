@@ -49,12 +49,13 @@ fun BackupManager.backup(context: Context, uri: Uri): Boolean {
 fun BackupManager.restore(context: Context, uri: Uri): Boolean {
     try {
         val rootPath = root.canonicalPath
+        val rootPrefix = rootPath + File.separator
         val ins = context.contentResolver.openInputStream(uri) ?: return false
         ZipInputStream(ins).use { zip ->
             cleanFiles()
             zip.forEach {
                 val file = File(rootPath, it.name)
-                if (!file.canonicalPath.startsWith(rootPath)) {
+                if (!(file.canonicalPath + File.separator).startsWith(rootPrefix)) {
                     throw IOException("This file is not put in tmp folder. to:" + file.absolutePath)
                 }
                 if ("main_preference.xml".equals(file.name, ignoreCase = true)) {

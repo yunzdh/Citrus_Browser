@@ -96,7 +96,7 @@ class SuggestProvider : ContentProvider() {
         try {
             val net = getSuggests(query)
             if (net != null) {
-                val dbQuery = query.replace("%", "$%").replace("_", "\$_")
+                val dbQuery = query.replace("\$", "\$\$").replace("%", "\$%").replace("_", "\$_")
                 val suggestions = ArrayList<SearchSuggestModel.SuggestModel>()
 
                 val db = mOpenHelper.readableDatabase
@@ -192,7 +192,7 @@ class SuggestProvider : ContentProvider() {
         return if (TextUtils.isEmpty(query))
             wrapCursor(db.query(TABLE_NAME, null, null, null, null, null, BaseColumns._ID + " DESC"))
         else {
-            val dbQuery = query!!.replace("%", "$%").replace("_", "\$_")
+            val dbQuery = query!!.replace("\$", "\$\$").replace("%", "\$%").replace("_", "\$_")
             addYuzuPrefix(query, db.query(TABLE_NAME, null, SearchManager.SUGGEST_COLUMN_QUERY + " LIKE '%' || ? || '%' ESCAPE '$'", arrayOf(dbQuery), null, null, BaseColumns._ID + " DESC"))
         }
     }
