@@ -181,10 +181,10 @@ class SpeedDialHtml(context: Context) {
     }
 
     companion object {
-        private const val FOLDER = "speeddial_v3"
+        private const val FOLDER = "speeddial_v4"
 
         private const val DARK_THEME = "body{background-color:#2a2a2a}.browserName{color:#f0f0f0}" +
-                ".logo{filter:invert(1);mix-blend-mode:screen}" +
+                ".logo{filter:none;mix-blend-mode:normal}" +
                 ".search{color:#ddd;box-shadow:0 2px 10px rgba(0,0,0,.5);background-color:#3b3b3b}" +
                 ".box{border:1px solid #101010}.box{background-color:#404040}" +
                 ".name{color:#f5f5f5}footer a{color:#afafaf}"
