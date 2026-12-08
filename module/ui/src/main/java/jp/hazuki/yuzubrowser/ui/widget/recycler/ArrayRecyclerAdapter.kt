@@ -144,7 +144,7 @@ abstract class ArrayRecyclerAdapter<T, VH : ArrayRecyclerAdapter.ArrayViewHolder
 
     override fun onBindViewHolder(holder: VH, position: Int) {
         val pos = holder.adapterPosition
-        if (items.size > pos && items[pos] != null) {
+        if (pos >= 0 && items.size > pos && items[pos] != null) {
             holder.setUp(items[pos])
             onBindViewHolder(holder, items[pos], pos)
         }

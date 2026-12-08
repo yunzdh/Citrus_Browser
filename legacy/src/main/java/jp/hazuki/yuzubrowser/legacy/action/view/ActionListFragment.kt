@@ -128,7 +128,8 @@ class ActionListFragment : RecyclerFabFragment(), OnRecyclerListener, DeleteDial
         onActionListChanged()
         Snackbar.make(rootView, R.string.deleted, Snackbar.LENGTH_SHORT)
                 .setAction(R.string.undo) {
-                    mList.add(index, action)
+                    // 期间列表可能又被删减，插入位置要限制在当前范围内，否则会 IndexOutOfBounds 崩溃
+                    mList.add(index.coerceIn(0, mList.size), action)
                     adapter.notifyDataSetChanged()
                     onActionListChanged()
                 }
@@ -174,6 +175,11 @@ class ActionListFragment : RecyclerFabFragment(), OnRecyclerListener, DeleteDial
             when (requestCode) {
                 RESULT_REQUEST_ADD -> {
                     val action = data.getParcelableExtra<Action>(ActionActivity.EXTRA_ACTION)!!
+                    if (action.isEmpty()) {
+                        // 与编辑保持一致：不允许添加空行为
+                        Snackbar.make(rootView, R.string.action_cant_empty, Snackbar.LENGTH_SHORT).show()
+                        return
+                    }
                     mList.add(action)
                 }
                 RESULT_REQUEST_EDIT -> {
