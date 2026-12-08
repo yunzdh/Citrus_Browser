@@ -527,6 +527,7 @@ class WebClient(
                         "speeddial".equals(action, ignoreCase = true) -> return speedDialHtml.createResponse()
                         "speeddial/base.css" == action -> return speedDialHtml.baseCss
                         "speeddial/custom.css" == action -> return speedDialHtml.customCss
+                        "speeddial/logo.webp" == action -> return speedDialHtml.logo
                         action.startsWith("speeddial/img/") -> return speedDialHtml.getImage(action)
                     }
                 }
