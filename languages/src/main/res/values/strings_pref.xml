@@ -356,6 +356,7 @@
     <string name="pref_default_browser">Set as default browser</string>
     <string name="pref_default_browser_summary_no">Not the default browser. Tap to open system settings</string>
     <string name="pref_default_browser_summary_yes">Default browser</string>
+    <string name="pref_default_browser_manual_hint">The system settings page could not be opened on this ROM. Please go to system Settings - Apps - Default apps - Browser and choose this browser manually.</string>
     <string name="pref_help">Help</string>
     <string name="pref_block_images">Block images</string>
 

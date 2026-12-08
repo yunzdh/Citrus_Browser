@@ -346,6 +346,7 @@
     <string name="pref_default_browser">设为默认浏览器</string>
     <string name="pref_default_browser_summary_no">当前不是默认浏览器，点击前往系统设置</string>
     <string name="pref_default_browser_summary_yes">已是默认浏览器</string>
+    <string name="pref_default_browser_manual_hint">这台设备的系统设置页打不开，请手动前往：系统设置 → 应用 → 默认应用 → 浏览器，选择本应用。</string>
     <string name="pref_help">帮助</string>
     <string name="pref_block_images">屏蔽图像</string>
 

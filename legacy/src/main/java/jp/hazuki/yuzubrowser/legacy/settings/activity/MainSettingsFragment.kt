@@ -23,10 +23,13 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
+import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.preference.Preference
 import jp.hazuki.yuzubrowser.legacy.Constants
 import jp.hazuki.yuzubrowser.legacy.R
 import jp.hazuki.yuzubrowser.legacy.help.BROWSER_HELP_URL
+import jp.hazuki.yuzubrowser.core.utility.log.Logger
 
 class MainSettingsFragment : YuzuPreferenceFragment() {
 
@@ -100,34 +103,63 @@ class MainSettingsFragment : YuzuPreferenceFragment() {
     }
 
     private fun openDefaultBrowserSettings(activity: Activity) {
-        // Android 10+ 优先走角色请求，系统会直接弹出“设为默认浏览器”
+        val candidates = ArrayList<Pair<String, Intent>>()
+
+        // Android 10+ 优先走角色请求，系统会直接弹出“设为默认浏览器/默认应用”
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            val roleManager = activity.getSystemService(RoleManager::class.java)
-            if (roleManager != null && roleManager.isRoleAvailable(RoleManager.ROLE_BROWSER) &&
-                    !roleManager.isRoleHeld(RoleManager.ROLE_BROWSER)) {
-                try {
-                    activity.startActivity(roleManager.createRequestRoleIntent(RoleManager.ROLE_BROWSER))
-                    return
-                } catch (e: Exception) {
-                    // 部分 ROM 没有实现该界面，退回到系统设置
+            try {
+                val roleManager = activity.getSystemService(RoleManager::class.java)
+                if (roleManager != null && roleManager.isRoleAvailable(RoleManager.ROLE_BROWSER)) {
+                    candidates.add("role" to roleManager.createRequestRoleIntent(RoleManager.ROLE_BROWSER))
                 }
+            } catch (e: Exception) {
+                Logger.w(TAG, "role request unavailable", e)
             }
         }
 
-        // 退回系统默认应用设置页
+        // 系统默认应用设置页
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            candidates.add("default_apps" to Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS))
+        }
+
+        // 应用详情页（大部分 ROM 都有，里面能改默认打开方式）
+        candidates.add("app_details" to Intent(
+            Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + activity.packageName)
+        ))
+
+        // 系统设置首页兜底
+        candidates.add("settings" to Intent(Settings.ACTION_SETTINGS))
+
+        val tried = ArrayList<String>()
+        for ((name, intent) in candidates) {
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             try {
-                activity.startActivity(Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS))
+                val resolved = activity.packageManager.resolveActivity(intent, 0)
+                if (resolved == null) {
+                    tried.add(name + ": 无可用界面")
+                    continue
+                }
+                activity.startActivity(intent)
                 return
             } catch (e: Exception) {
+                tried.add(name + ": " + (e.javaClass.simpleName ?: "Exception"))
             }
         }
 
+        Logger.w(TAG, "open default browser settings failed: " + tried.joinToString(", "))
         try {
-            activity.startActivity(
-                Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + activity.packageName))
-            )
+            AlertDialog.Builder(activity)
+                .setTitle(R.string.pref_default_browser)
+                .setMessage(getString(R.string.pref_default_browser_manual_hint))
+                .setPositiveButton(android.R.string.ok, null)
+                .show()
         } catch (e: Exception) {
+            Toast.makeText(activity, R.string.pref_default_browser_manual_hint, Toast.LENGTH_LONG).show()
         }
     }
+
+    private companion object {
+        private const val TAG = "MainSettingsFragment"
+    }
+
 }
