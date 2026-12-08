@@ -133,7 +133,7 @@ public class AppPrefs {
     public static final IntContainer double_tap_flick_sensitivity_speed = new IntContainer("double_tap_flick_sensitivity_speed", 20);
     public static final IntContainer double_tap_flick_sensitivity_distance = new IntContainer("double_tap_flick_sensitivity_distance", 15);
     public static final IntContainer mixed_content = new IntContainer("mixed_content", WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE);
-    public static final IntContainer search_suggest_engine = new IntContainer("search_suggest_engine", 0);
+    public static final IntContainer search_suggest_engine = new IntContainer("search_suggest_engine", 1);
     public static final IntContainer tabs_cache_number = new IntContainer("tab_cache_number", 5);
     public static final IntContainer rendering = new IntContainer("rendering", 0);
     public static final BooleanContainer move_to_parent = new BooleanContainer("move_to_parent", true);
@@ -197,7 +197,7 @@ public class AppPrefs {
     public static final IntContainer searchSuggestType = new IntContainer("search_suggest", 0);
     public static final BooleanContainer searchSuggestHistories = new BooleanContainer("search_suggest_histories", true);
     public static final BooleanContainer searchSuggestBookmarks = new BooleanContainer("search_suggest_bookmarks", true);
-    public static final StringContainer search_url = new StringContainer("search_url", "http://www.google.com/m?q=%s");
+    public static final StringContainer search_url = new StringContainer("search_url", "https://www.baidu.com/s?wd=%s");
     public static final BooleanContainer searchUrlShowIcon = new BooleanContainer("search_url_show_icon", true);
     public static final BooleanContainer searchUrlSaveSwitching = new BooleanContainer("search_url_save_switching", false);
     //WebView

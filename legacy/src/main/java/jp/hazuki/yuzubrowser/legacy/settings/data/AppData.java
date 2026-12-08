@@ -210,9 +210,20 @@ public class AppData {
                     providers.add(new SearchUrl(titles[i], urls[i], colors[i]));
                 }
 
+                // 首次启动默认使用百度搜索，搜索建议引擎使用 Bing
+                int defaultIndex = 0;
+                for (int i = 0; i < urls.length; i++) {
+                    if (urls[i].contains("baidu.com")) {
+                        defaultIndex = i;
+                        break;
+                    }
+                }
+                providers.setSelectedId(providers.get(defaultIndex).getId());
+
                 urlManager.save(providers.toSettings());
-                AppPrefs.search_url.set(providers.get(0).getUrl());
-                AppPrefs.commit(context, AppPrefs.search_url);
+                AppPrefs.search_url.set(providers.get(defaultIndex).getUrl());
+                AppPrefs.search_suggest_engine.set(1); // 0=Google, 1=Bing, 2=DuckDuckGo
+                AppPrefs.commit(context, AppPrefs.search_url, AppPrefs.search_suggest_engine);
             }
 
             AdBlockInitSupportKt.initAbpFilter(context, abpDatabase);
