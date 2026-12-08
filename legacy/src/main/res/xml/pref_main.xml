@@ -59,6 +59,11 @@
         app:iconSpaceReserved="false" />
 
     <Preference
+        android:key="default_browser"
+        android:title="@string/pref_default_browser"
+        app:iconSpaceReserved="false" />
+
+    <Preference
         android:key="activity_help"
         android:title="@string/pref_help"
         app:iconSpaceReserved="false" />

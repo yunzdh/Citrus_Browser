@@ -343,6 +343,9 @@
     <string name="pref_multi_finger_gesture_name_enable">显示行为名称</string>
     <string name="pref_number_of_fingers">手指数量</string>
     <string name="pref_sensitivity">灵敏度</string>
+    <string name="pref_default_browser">设为默认浏览器</string>
+    <string name="pref_default_browser_summary_no">当前不是默认浏览器，点击前往系统设置</string>
+    <string name="pref_default_browser_summary_yes">已是默认浏览器</string>
     <string name="pref_help">帮助</string>
     <string name="pref_block_images">屏蔽图像</string>
 
