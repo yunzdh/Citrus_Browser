@@ -24,7 +24,7 @@
 
         <intent
             android:action="jp.hazuki.yuzubrowser.BrowserActivity.newTab"
-            android:targetPackage="@string/package_name"
+            android:targetPackage="com.yunjuzi.wm.debug"
             android:targetClass="jp.hazuki.yuzubrowser.browser.BrowserActivity"/>
     </shortcut>
 
@@ -36,7 +36,7 @@
 
         <intent
             android:action="android.intent.action.VIEW"
-            android:targetPackage="@string/package_name"
+            android:targetPackage="com.yunjuzi.wm.debug"
             android:targetClass="jp.hazuki.yuzubrowser.legacy.settings.activity.MainSettingsActivity"/>
     </shortcut>
 </shortcuts>
