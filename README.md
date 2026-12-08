@@ -1,6 +1,5 @@
 # Citrus 浏览器
 
-<img src="app/src/main/ic_launcher-web.png" width="192" height="192">
 
 Citrus 浏览器是一款开源、功能强大的 Android 网页浏览器，支持自定义界面和自定义按钮，可以按自己的习惯打造专属浏览器。
 
