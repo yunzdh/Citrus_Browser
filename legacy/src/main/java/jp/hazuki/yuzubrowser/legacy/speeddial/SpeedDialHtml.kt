@@ -47,6 +47,9 @@ class SpeedDialHtml(context: Context) {
     val baseCss: WebResourceResponse
         get() = WebResourceResponse("text/css", "UTF-8", context.resources.openRawResource(R.raw.speeddial_css))
 
+    val logo: WebResourceResponse
+        get() = WebResourceResponse("image/webp", null, context.resources.openRawResource(R.raw.speeddial_logo))
+
     val customCss: WebResourceResponse
         get() {
             val builder = StringBuilder(400)
@@ -178,11 +181,12 @@ class SpeedDialHtml(context: Context) {
     }
 
     companion object {
-        private const val FOLDER = "speeddial"
+        private const val FOLDER = "speeddial_v2"
 
         private const val DARK_THEME = "body{background-color:#2a2a2a}.browserName{color:#f0f0f0}" +
-                ".search{color:#fff;box-shadow:2px 2px 6px rgba(0,0,0,.4);background-color:#707070}" +
-                ".box,.search{border:1px solid #101010}.box{background-color:#404040}" +
+                ".logo{filter:invert(1);mix-blend-mode:screen}" +
+                ".search{color:#ddd;box-shadow:0 2px 10px rgba(0,0,0,.5);background-color:#3b3b3b}" +
+                ".box{border:1px solid #101010}.box{background-color:#404040}" +
                 ".name{color:#f5f5f5}footer a{color:#afafaf}"
 
         private const val SMALL_ICON = ".box{position:relative}img{position:absolute;top:0;bottom:0;" +
