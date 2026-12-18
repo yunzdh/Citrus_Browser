@@ -16,7 +16,7 @@ Citrus 浏览器是一款开源、功能强大的 Android 网页浏览器，支�
 
 - Android 6.0（API 23）及以上
 - 当前版本：6.0.2
-- 包名：`com.yunjuzi.wm`（debug 版为 `com.yunjuzi.wm.debug`）
+- 包名：`com.yunjuzi.wm`（debug 与 release 相同）
 
 ## 构建
 
