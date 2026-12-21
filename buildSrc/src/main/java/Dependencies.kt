@@ -22,8 +22,8 @@ object Build {
 }
 
 object AppVersions {
-    const val version_name = "6.0.3"
-    const val version_code = 410022
+    const val version_name = "6.0.4"
+    const val version_code = 410023
 }
 
 object Versions {
