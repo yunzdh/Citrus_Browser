@@ -60,12 +60,18 @@ class AboutFragment : YuzuPreferenceFragment() {
             true
         }
 
+        findPreference<Preference>("original_repo")!!.setOnPreferenceClickListener {
+            openUrl(ORIGINAL_REPO_URL)
+            true
+        }
+
+        findPreference<Preference>("maintainer_repo")!!.setOnPreferenceClickListener {
+            openUrl(MAINTAINER_REPO_URL)
+            true
+        }
+
         findPreference<Preference>("privacy_policy")!!.setOnPreferenceClickListener {
-            startActivity(Intent().apply {
-                setClassName(requireContext(), Constants.activity.MAIN_BROWSER)
-                action = Constants.intent.ACTION_OPEN_DEFAULT
-                data = Uri.parse("https://github.com/hazuki0x0/YuzuBrowser/wiki/Privacy-policy")
-            })
+            openUrl("https://github.com/hazuki0x0/YuzuBrowser/wiki/Privacy-policy")
             true
         }
 
@@ -77,6 +83,14 @@ class AboutFragment : YuzuPreferenceFragment() {
         }
     }
 
+    private fun openUrl(url: String) {
+        startActivity(Intent().apply {
+            setClassName(requireContext(), Constants.activity.MAIN_BROWSER)
+            action = Constants.intent.ACTION_OPEN_DEFAULT
+            data = Uri.parse(url)
+        })
+    }
+
     class TranslationDialog : DialogFragment() {
         override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
             val activity = requireActivity()
@@ -85,5 +99,10 @@ class AboutFragment : YuzuPreferenceFragment() {
                 .setView(WebView(activity).apply { loadUrl("file:///android_asset/translators.html") })
                 .create()
         }
+    }
+
+    companion object {
+        private const val ORIGINAL_REPO_URL = "https://github.com/hazuki0x0/YuzuBrowser"
+        private const val MAINTAINER_REPO_URL = "https://github.com/yunzdh/Citrus_Browser"
     }
 }

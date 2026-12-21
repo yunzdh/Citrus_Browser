@@ -19,6 +19,16 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:title="@string/pref_about">
     <Preference
+        android:key="original_repo"
+        android:title="@string/pref_original_repo"
+        android:summary="https://github.com/hazuki0x0/YuzuBrowser"
+        app:iconSpaceReserved="false" />
+    <Preference
+        android:key="maintainer_repo"
+        android:title="@string/pref_maintainer_repo"
+        android:summary="https://github.com/yunzdh/Citrus_Browser"
+        app:iconSpaceReserved="false" />
+    <Preference
         android:title="@string/browser_app_name"
         android:summary="@string/copyright"
         app:iconSpaceReserved="false" />

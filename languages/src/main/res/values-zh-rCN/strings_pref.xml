@@ -19,6 +19,8 @@
 
     <string name="pref_settings">设置</string>
     <string name="pref_about">关于</string>
+    <string name="pref_original_repo">原作者仓库</string>
+    <string name="pref_maintainer_repo">当前版本维护者仓库</string>
     <string name="pref_ui_settings">用户界面设置</string>
     <string name="pref_toolbar_settings">工具栏设置</string>
     <string name="pref_tab_bar">标签页栏</string>
