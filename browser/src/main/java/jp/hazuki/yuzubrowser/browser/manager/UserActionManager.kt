@@ -221,6 +221,13 @@ class UserActionManager(private val context: Context, private val browser: Brows
 
     private inner class MyOnCreateContextMenuListener : CustomOnCreateContextMenuListener() {
         override fun onCreateContextMenu(menu: ContextMenu, webView: CustomWebView, menuInfo: ContextMenu.ContextMenuInfo?) {
+            // Home (speeddial) page handles long-press itself in JS
+            // (delete-shortcut confirm). Suppress the generic link/image
+            // menu there so it does not cover that confirm; search box
+            // and logo long-press likewise show nothing.
+            val pageUrl = webView.originalUrl ?: webView.url ?: ""
+            if (pageUrl.equals("yun:speeddial", true) || pageUrl.equals("yuzu:speeddial", true)) return
+
             val result = webView.hitTestResult ?: return
 
             val manager = LongPressActionManager.getInstance(browser.applicationContextInfo)
