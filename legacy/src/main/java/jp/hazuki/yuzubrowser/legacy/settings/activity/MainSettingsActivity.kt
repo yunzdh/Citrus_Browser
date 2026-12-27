@@ -38,7 +38,7 @@ class MainSettingsActivity : ThemeActivity(), PreferenceFragmentCompat.OnPrefere
         if (Intent.ACTION_CREATE_SHORTCUT == intent?.action) {
             @Suppress("DEPRECATION")
             setResult(Activity.RESULT_OK, Intent().apply {
-                putExtra(Intent.EXTRA_SHORTCUT_INTENT, Intent(this@MainSettingsActivity, MainSettingsActivity::class.java))
+                putExtra(Intent.EXTRA_SHORTCUT_INTENT, Intent().setClassName(packageName, "$packageName.CreateSettingsShortCut"))
                 putExtra(Intent.EXTRA_SHORTCUT_ICON_RESOURCE, Intent.ShortcutIconResource.fromContext(applicationContext, R.mipmap.ic_launcher))
                 putExtra(Intent.EXTRA_SHORTCUT_NAME, getString(R.string.browser_settings))
             })

@@ -27,7 +27,7 @@
 
     <application
         android:name=".YuzuBrowserApplication"
-        android:allowBackup="true"
+        android:allowBackup="false"
         android:fullBackupContent="@xml/backup_settings"
         android:hardwareAccelerated="true"
         android:icon="@mipmap/ic_launcher"
@@ -133,11 +133,12 @@
         <activity
             android:name="jp.hazuki.yuzubrowser.legacy.settings.activity.MainSettingsActivity"
             android:configChanges="keyboardHidden|orientation|screenSize"
-            android:exported="true"
+            android:exported="false"
             android:label="@string/pref_settings"
             android:theme="@style/BrowserThemeDayNight.Pref"/>
         <activity-alias
             android:name=".CreateSettingsShortCut"
+            android:exported="true"
             android:targetActivity="jp.hazuki.yuzubrowser.legacy.settings.activity.MainSettingsActivity"
             android:label="@string/browser_settings">
             <intent-filter>
@@ -166,7 +167,7 @@
         <activity
             android:name="jp.hazuki.yuzubrowser.legacy.debug.DebugActivity"
             android:configChanges="keyboardHidden|orientation|screenSize"
-            android:exported="true" />
+            android:exported="false" />
         <activity android:name="jp.hazuki.yuzubrowser.legacy.debug.DebugFileListActivity" />
         <activity
             android:name="jp.hazuki.yuzubrowser.legacy.debug.ActivityListActivity"
@@ -199,7 +200,7 @@
         <provider
             android:name="jp.hazuki.yuzubrowser.provider.DownloadFileProvider"
             android:authorities="${applicationId}.downloadFileProvider"
-            android:exported="true"
+            android:exported="false"
             android:grantUriPermissions="true" />
 
         <activity

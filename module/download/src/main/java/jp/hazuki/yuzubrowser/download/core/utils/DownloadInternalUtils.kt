@@ -219,7 +219,13 @@ internal fun guessFileNameFromContentDisposition(contentDisposition: String): St
     val utf8 = NAME_UTF_8.toRegex().find(contentDisposition)
     if (utf8 != null) {
         /** RFC 6266 */
-        return URLDecoder.decode(utf8.groupValues[1], "UTF-8")
+        return FileUtils.replaceProhibitionWord(
+                try {
+                    URLDecoder.decode(utf8.groupValues[1], "UTF-8")
+                } catch (e: IllegalArgumentException) {
+                    utf8.groupValues[1]
+                }
+        )
     }
 
     val normal = NAME_NORMAL.toRegex().find(contentDisposition)

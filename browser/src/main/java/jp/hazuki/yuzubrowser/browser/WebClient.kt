@@ -494,6 +494,11 @@ class WebClient(
                 return
             }
 
+            if (activity.isFinishing) {
+                handler.cancel()
+                return
+            }
+
             if (!activity.isFinishing) {
                 val view = View.inflate(activity, R.layout.dialog_ssl_error, null)
                 view.findViewById<TextView>(R.id.urlTextView).apply {
