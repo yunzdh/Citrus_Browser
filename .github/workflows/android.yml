@@ -54,7 +54,6 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x ./gradlew
 
-      # debug 构建不会执行 google-services，所以不需要 google-services.json
       - name: Build debug APK
         run: ./gradlew assembleDebug --stacktrace --no-daemon
 
@@ -79,9 +78,7 @@ jobs:
           if-no-files-found: ignore
 
   # ---------------------------------------------------------------
-  # 可选：release 构建。需要在仓库 Settings → Secrets 里添加
-  # GOOGLE_SERVICES_JSON（google-services.json 的完整内容）。
-  # 注意：未配置签名，产出的是 unsigned APK。
+  # 可选：release 构建，签名密钥从仓库 Secrets 读取。
   # 手动在 Actions 页面点 "Run workflow" 时才会运行。
   # ---------------------------------------------------------------
   release:
@@ -108,16 +105,6 @@ jobs:
         with:
           distribution: temurin
           java-version: 11
-
-      - name: Add google-services.json
-        env:
-          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
-        run: |
-          if [ -z "$GOOGLE_SERVICES_JSON" ]; then
-            echo "缺少 GOOGLE_SERVICES_JSON secret" >&2
-            exit 1
-          fi
-          echo "$GOOGLE_SERVICES_JSON" > app/google-services.json
 
       - run: chmod +x ./gradlew
 

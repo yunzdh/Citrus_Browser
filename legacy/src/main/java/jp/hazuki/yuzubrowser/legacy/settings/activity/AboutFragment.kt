@@ -24,9 +24,6 @@ import android.os.Bundle
 import android.webkit.WebView
 import androidx.fragment.app.DialogFragment
 import androidx.preference.Preference
-import androidx.preference.SwitchPreferenceCompat
-import com.google.firebase.analytics.FirebaseAnalytics
-import com.google.firebase.crashlytics.FirebaseCrashlytics
 import jp.hazuki.yuzubrowser.core.utility.extensions.getVersionName
 import jp.hazuki.yuzubrowser.legacy.Constants
 import jp.hazuki.yuzubrowser.legacy.R
@@ -72,13 +69,6 @@ class AboutFragment : YuzuPreferenceFragment() {
 
         findPreference<Preference>("privacy_policy")!!.setOnPreferenceClickListener {
             openUrl("https://github.com/hazuki0x0/YuzuBrowser/wiki/Privacy-policy")
-            true
-        }
-
-        findPreference<SwitchPreferenceCompat>("send_usage")!!.setOnPreferenceChangeListener { _, newValue ->
-            val isSwitched = newValue as Boolean
-            FirebaseCrashlytics.getInstance().setCrashlyticsCollectionEnabled(isSwitched)
-            FirebaseAnalytics.getInstance(requireContext()).setAnalyticsCollectionEnabled(isSwitched)
             true
         }
     }
