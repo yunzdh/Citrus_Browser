@@ -98,7 +98,7 @@ class MenuWindow(context: ThemeActivity, actionList: ActionList, controller: Act
         }
 
         for (action in actionList) {
-            addMenuItem(iconManager[action], action.toString(array)) {
+            addMenuItem(iconManager[action], action.toString(array) ?: "") {
                 controller.run(action)
             }
         }
