@@ -347,4 +347,13 @@
     <string name="do_nothing">Do nothing</string>
     <string name="speeddial_add">Add</string>
     <string name="speeddial_deleted">Shortcut deleted</string>
+    <string name="paste">Paste</string>
+    <string name="create_directory">Create directory</string>
+    <string name="create_new_file">Create a new file</string>
+    <string name="create_empty_file">Create an empty file</string>
+    <string name="import_file">Import file</string>
+    <string name="copy">Copy</string>
+    <string name="rename">Rename</string>
+    <string name="export">Export</string>
+    <string name="activity_not_found">Activity not found</string>
 </resources>

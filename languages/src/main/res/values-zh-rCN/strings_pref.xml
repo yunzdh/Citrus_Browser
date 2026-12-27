@@ -464,4 +464,25 @@
     <string name="debug_action_list_json">行为列表 JSON</string>
     <string name="debug_language">语言</string>
     <string name="debug_log_list">日志列表</string>
+    <string name="pref_web_theme_mode">网页主题</string>
+    <string name="pref_navigation_bar_color">导航栏颜色</string>
+    <string name="pref_same_as_toolbar">与工具栏同色</string>
+    <string name="pref_same_as_status_bar">与状态栏同色</string>
+    <string name="black">黑色</string>
+    <string name="pref_force_dark_mode">强制深色模式</string>
+    <string name="pref_force_web_dark_mode">优先使用网页主题而非强制深色</string>
+    <string name="pref_dark_mode">深色模式</string>
+    <string name="pref_light_mode">浅色模式</string>
+    <string name="pref_sort_registration">按添加顺序</string>
+    <string name="pref_sort_name_reverse">按名称（倒序）</string>
+    <string name="pref_sort_registration_reverse">按添加顺序（倒序）</string>
+    <string name="pref_abp_filter">广告拦截规则</string>
+    <string name="pref_abp_use_element_filter">使用页面元素隐藏规则</string>
+    <string name="pref_abp_use_ignore_general_element_filter">忽略通用元素隐藏规则</string>
+    <string name="pref_bookmark">书签设置</string>
+    <string name="pref_bookmark_overflow">项目选项菜单设置</string>
+    <string name="pref_page_background_white">浏览器背景设为白色</string>
+    <string name="pref_page_background_white_info">如果打开新标签页或切换标签页时出现闪烁，请关闭此项。</string>
+    <string name="pref_abp_update_wifi_only">仅在 Wi-Fi 下自动更新规则</string>
+    <string name="pref_ad_block_disable_cosmetic_filtering">禁用元素隐藏过滤</string>
 </resources>

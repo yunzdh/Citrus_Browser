@@ -127,7 +127,7 @@ class SpeedDialSettingActivityEditFragment : Fragment() {
                     }
                     startActivityForResult(intent, REQUEST_CROP_IMAGE)
                 } catch (e: ActivityNotFoundException) {
-                    Toast.makeText(activity, "Activity not found", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(activity, R.string.activity_not_found, Toast.LENGTH_SHORT).show()
                 }
 
             }

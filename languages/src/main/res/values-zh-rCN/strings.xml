@@ -326,4 +326,34 @@
     <string name="proxy_https_mes">Https 代理地址（空白则不使用代理）</string>
     <string name="speeddial_add">添加</string>
     <string name="speeddial_deleted">已删除快捷方式</string>
+    <string name="confirm_delete_download">从设备上删除此文件？</string>
+    <string name="confirm_delete_download_list">从列表中删除此文件？</string>
+    <plurals name="confirm_delete_multiple">
+        <item quantity="one">确定要删除所选项目吗？</item>
+        <item quantity="other">确定要删除所选项目吗？</item>
+    </plurals>
+    <string name="open_current">在当前标签页打开</string>
+    <string name="from_theme_file">主题文件</string>
+    <string name="from_theme_folder">主题文件夹</string>
+    <string name="custom">自定义</string>
+    <string name="request_permission_location_setting">请点按「权限」并开启位置权限</string>
+    <string name="theme_import">导入主题</string>
+    <string name="theme_management">主题管理</string>
+    <string name="delete_theme">删除主题</string>
+    <string name="simple_display">简单显示</string>
+    <string name="last_update">上次更新：%1$s</string>
+    <string name="update_all">全部更新</string>
+    <string name="add_filter">添加过滤规则</string>
+    <string name="site">站点</string>
+    <string name="updating_ad_filters">正在更新广告拦截规则</string>
+    <string name="do_nothing">不执行任何操作</string>
+    <string name="paste">粘贴</string>
+    <string name="create_directory">新建文件夹</string>
+    <string name="create_new_file">新建文件</string>
+    <string name="create_empty_file">新建空文件</string>
+    <string name="import_file">导入文件</string>
+    <string name="copy">复制</string>
+    <string name="rename">重命名</string>
+    <string name="export">导出</string>
+    <string name="activity_not_found">未找到可打开的应用</string>
 </resources>

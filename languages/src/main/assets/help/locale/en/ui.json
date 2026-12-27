@@ -26,5 +26,13 @@
   "full_screen_mode": "Full screen mode",
   "full_screen_mode_info": "You can set which bars to hide when using full screen.",
   "keep_screen_on": "Keep screen on",
-  "keep_screen_on_info": "While browsing, do not turn off the screen on its own"
+  "keep_screen_on_info": "While browsing, do not turn off the screen on its own",
+  "bottom_menu": "Bottom grid menu",
+  "bottom_menu_info": "Tap the menu button at the right end of the bottom bar to open a grid menu: Home, Bookmarks, History, Downloads, Share, Find, Read later, Reader mode, Search engine, Settings and more. Tap outside to close.",
+  "home_shortcuts": "Home shortcuts",
+  "home_shortcuts_info": "Below the search box on the home page (yun:speeddial) are shortcuts to your sites. Tap to open, tap \"+ Add\" to add from bookmarks, history or manually, and long-press a shortcut to delete it. Deleted shortcuts do not come back on their own.",
+  "bottom_home": "Home button on the bottom bar",
+  "bottom_home_info": "The house icon in the middle of the bottom bar goes back to the home page; long-press it for history. Buttons can be customized in toolbar settings.",
+  "frosted": "Frosted glass",
+  "frosted_info": "The bottom bar, bottom menu and home search box use a frosted-glass effect over the page behind them. On older systems it falls back to plain translucency."
 }

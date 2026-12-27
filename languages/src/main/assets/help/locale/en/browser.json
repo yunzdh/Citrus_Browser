@@ -60,5 +60,11 @@
   "auto_save": "Auto save interval (sec.)",
   "auto_save_info": "Set auto save interval (sec.)<br>Automatic saving is not executed if it is 0 sec.",
   "slow_rendering": "Slow rendering",
-  "slow_rendering_info": "It is a setting to take of a full screen screenshot.<br>It is not recommended to enable settings other than full screen screenshots because of the likelihood of frequent freezes."
+  "slow_rendering_info": "It is a setting to take of a full screen screenshot.<br>It is not recommended to enable settings other than full screen screenshots because of the likelihood of frequent freezes.",
+  "search_engine_switch": "Quick search engine switch",
+  "search_engine_switch_info": "Open the bottom grid menu, tap \"Search engine\" and pick one. Address bar and home search will use it right away. Engines you added yourself are listed too.",
+  "download_resume": "Resumable downloads",
+  "download_resume_info": "If a download is paused, the network drops, or the browser is closed, resuming continues from where it stopped instead of starting over. If the server does not support resuming, the file is downloaded again in full.",
+  "ad_auto_update": "Automatic ad filter updates",
+  "ad_auto_update_info": "Settings → Ad block has an \"Automatically update ad filters\" switch, on by default; filters update when due, optionally on Wi-Fi only. Turn it off to update manually only."
 }

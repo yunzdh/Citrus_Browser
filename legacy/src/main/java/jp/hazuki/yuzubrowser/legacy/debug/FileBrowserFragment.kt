@@ -90,7 +90,7 @@ class FileBrowserFragment : Fragment(), FileAdapter.OnFileClickListener,
     }
 
     override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
-        menu.add("Paste").setOnMenuItemClickListener {
+        menu.add(R.string.paste).setOnMenuItemClickListener {
             val copy = viewModel.copy ?: return@setOnMenuItemClickListener true
 
             copy.copyTo(File(viewModel.currentRoot.value, copy.name), true)
@@ -99,19 +99,19 @@ class FileBrowserFragment : Fragment(), FileAdapter.OnFileClickListener,
             true
         }
 
-        menu.add("Create directory").setOnMenuItemClickListener {
-            EditTextDialogFragment(ID_CREATE_DIR, "Create directory")
+        menu.add(R.string.create_directory).setOnMenuItemClickListener {
+            EditTextDialogFragment(ID_CREATE_DIR, getString(R.string.create_directory))
                 .show(childFragmentManager, "")
             true
         }
 
-        menu.add("Create a new file").setOnMenuItemClickListener {
-            EditTextDialogFragment(ID_CREATE_FILE, "Create an empty file")
+        menu.add(R.string.create_new_file).setOnMenuItemClickListener {
+            EditTextDialogFragment(ID_CREATE_FILE, getString(R.string.create_empty_file))
                 .show(childFragmentManager, "")
             true
         }
 
-        menu.add("Import file").setOnMenuItemClickListener {
+        menu.add(R.string.import_file).setOnMenuItemClickListener {
             importFile()
             true
         }
@@ -259,9 +259,9 @@ class FileBrowserFragment : Fragment(), FileAdapter.OnFileClickListener,
         override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
             val file = requireArguments().getSerializable(ARG_FILE) as File
             val items = if (file.isDirectory) {
-                arrayOf("Copy", "Delete", "Rename")
+                arrayOf(getString(R.string.copy), getString(R.string.delete), getString(R.string.rename))
             } else {
-                arrayOf("Copy", "Delete", "Rename", "Export")
+                arrayOf(getString(R.string.copy), getString(R.string.delete), getString(R.string.rename), getString(R.string.export))
             }
 
             return AlertDialog.Builder(requireActivity())
@@ -299,7 +299,7 @@ class FileBrowserFragment : Fragment(), FileAdapter.OnFileClickListener,
             editText.setText(file.name)
 
             return AlertDialog.Builder(requireActivity())
-                .setTitle("Rename")
+                .setTitle(R.string.rename)
                 .setView(editText)
                 .setPositiveButton(android.R.string.ok) { _, _ ->
                     val parent = parentFragment
