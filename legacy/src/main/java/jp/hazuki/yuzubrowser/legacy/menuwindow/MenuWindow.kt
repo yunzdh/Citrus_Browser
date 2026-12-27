@@ -98,7 +98,7 @@ class MenuWindow(context: ThemeActivity, actionList: ActionList, controller: Act
         }
 
         for (action in actionList) {
-            if (action is jp.hazuki.yuzubrowser.legacy.action.item.CustomMenuSingleAction) continue
+            if (action.any { it is jp.hazuki.yuzubrowser.legacy.action.item.CustomMenuSingleAction }) continue
             addMenuItem(iconManager[action], action.toString(array) ?: "") {
                 controller.run(action)
             }
