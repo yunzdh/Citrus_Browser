@@ -324,4 +324,6 @@
     <string name="accessibility_toolbar_multi_select">%1$d 已选择</string>
     <string name="proxy_use_https_address">为 https 使用其他代理</string>
     <string name="proxy_https_mes">Https 代理地址（空白则不使用代理）</string>
+    <string name="speeddial_add">添加</string>
+    <string name="speeddial_deleted">已删除快捷方式</string>
 </resources>

@@ -345,4 +345,6 @@
     <string name="site">Site</string>
     <string name="updating_ad_filters">Updating Ad block filters</string>
     <string name="do_nothing">Do nothing</string>
+    <string name="speeddial_add">Add</string>
+    <string name="speeddial_deleted">Shortcut deleted</string>
 </resources>

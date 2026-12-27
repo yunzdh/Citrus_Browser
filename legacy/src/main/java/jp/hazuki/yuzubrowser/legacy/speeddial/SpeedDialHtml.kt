@@ -17,6 +17,10 @@
 package jp.hazuki.yuzubrowser.legacy.speeddial
 
 import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
 import android.webkit.WebResourceResponse
 import jp.hazuki.yuzubrowser.core.utility.extensions.getNoCacheResponse
 import jp.hazuki.yuzubrowser.core.utility.utils.FileUtils
@@ -97,15 +101,20 @@ class SpeedDialHtml(context: Context) {
 
     private fun createCache(context: Context): CharSequence {
         val time = System.currentTimeMillis()
+        seedDefaultsIfEmpty()
         val index = manager.indexData
         val builder = StringBuilder(8000)
         val start = getResourceString(context, R.raw.speeddial_start)
         builder.append(start)
 
         for ((id, url, title, updateTime) in index) {
-            builder.append("<div class=\"box\"><a href=\"")
-                    .append(HtmlUtils.sanitize(url))
-                    .append("\"><img src=\"yuzu:speeddial/img/")
+            builder.append("<div class=\"box\" data-id=\"")
+                .append(id)
+                .append("\" data-title=\"")
+                .append(HtmlUtils.sanitize(title))
+                .append("\"><a href=\"")
+                .append(HtmlUtils.sanitize(url))
+                .append("\"><img src=\"yuzu:speeddial/img/")
                 .append(id)
                 .append("?")
                 .append(updateTime)
@@ -113,6 +122,11 @@ class SpeedDialHtml(context: Context) {
                 .append(HtmlUtils.sanitize(title))
                 .append("</div></a></div>")
         }
+
+        builder.append("<div class=\"box\"><a href=\"yuzu:speeddial-add\">")
+            .append("<div class=\"addIcon\">+</div><div class=\"name\">")
+            .append(HtmlUtils.sanitize(context.getString(R.string.speeddial_add)))
+            .append("</div></a></div>")
 
         builder.append(getResourceString(context, R.raw.speeddial_end))
 
@@ -133,6 +147,44 @@ class SpeedDialHtml(context: Context) {
         }
 
         return builder
+    }
+
+    // First run (empty list): seed common sites once. The flag keeps
+    // them from coming back after the user deletes every shortcut.
+    private fun seedDefaultsIfEmpty() {
+        val prefs = context.getSharedPreferences("citrus_speeddial", Context.MODE_PRIVATE)
+        if (prefs.getBoolean("seeded", false)) return
+        prefs.edit().putBoolean("seeded", true).apply()
+        if (manager.indexData.isNotEmpty()) return
+        val defaults = listOf(
+            Triple("百度", "https://www.baidu.com", 0xFF306EFF.toInt()),
+            Triple("必应", "https://www.bing.com", 0xFF008373.toInt()),
+            Triple("GitHub", "https://github.com", 0xFF24292F.toInt()),
+            Triple("哔哩哔哩", "https://www.bilibili.com", 0xFFFB7299.toInt()),
+            Triple("知乎", "https://www.zhihu.com", 0xFF0066FF.toInt()),
+            Triple("微博", "https://weibo.com", 0xFFE6162D.toInt()),
+            Triple("酷安", "https://www.coolapk.com", 0xFF11AB60.toInt()),
+            Triple("维基百科", "https://zh.wikipedia.org", 0xFF636466.toInt())
+        )
+        for ((title, url, color) in defaults) {
+            manager.update(SpeedDial(url, title, WebIcon.createIcon(letterIcon(title, color)), true))
+        }
+    }
+
+    private fun letterIcon(title: String, color: Int): Bitmap {
+        val size = 200
+        val bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bitmap)
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+        paint.color = color
+        canvas.drawCircle(size / 2f, size / 2f, size / 2f, paint)
+        paint.color = Color.WHITE
+        paint.textSize = size * 0.42f
+        paint.textAlign = Paint.Align.CENTER
+        val letter = title.firstOrNull()?.toString() ?: ""
+        val y = size / 2f - (paint.descent() + paint.ascent()) / 2f
+        canvas.drawText(letter, size / 2f, y, paint)
+        return bitmap
     }
 
     fun createResponse(): WebResourceResponse {
@@ -181,12 +233,12 @@ class SpeedDialHtml(context: Context) {
     }
 
     companion object {
-        private const val FOLDER = "speeddial_v4"
+        private const val FOLDER = "speeddial_v5"
 
         private const val DARK_THEME = "body{background-color:#2a2a2a}.browserName{color:#f0f0f0}" +
                 ".logo{filter:none;mix-blend-mode:normal}" +
                 ".search{color:#ddd;box-shadow:0 2px 10px rgba(0,0,0,.5);background-color:#3b3b3b}" +
-                ".box{border:1px solid #101010}.box{background-color:#404040}" +
+                ".addIcon{background-color:#404040;color:#bbb}" +
                 ".name{color:#f5f5f5}footer a{color:#afafaf}"
 
         private const val SMALL_ICON = ".box{position:relative}img{position:absolute;top:0;bottom:0;" +

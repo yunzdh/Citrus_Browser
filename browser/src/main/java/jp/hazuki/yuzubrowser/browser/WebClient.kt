@@ -69,6 +69,8 @@ import jp.hazuki.yuzubrowser.legacy.resblock.ResourceChecker
 import jp.hazuki.yuzubrowser.legacy.settings.activity.MainSettingsActivity
 import jp.hazuki.yuzubrowser.legacy.speeddial.SpeedDialAsyncManager
 import jp.hazuki.yuzubrowser.legacy.speeddial.SpeedDialHtml
+import jp.hazuki.yuzubrowser.legacy.speeddial.SpeedDialManager
+import jp.hazuki.yuzubrowser.legacy.speeddial.view.SpeedDialSettingActivity
 import jp.hazuki.yuzubrowser.legacy.tab.manager.MainTabData
 import jp.hazuki.yuzubrowser.legacy.toolbar.sub.GeolocationPermissionToolbar
 import jp.hazuki.yuzubrowser.legacy.userjs.UserScript
@@ -962,6 +964,16 @@ class WebClient(
                         return true
                     }
                     "speeddial" -> return false
+                    "speeddial-add" -> intent = Intent(activity, SpeedDialSettingActivity::class.java)
+                    "speeddial-delete" -> {
+                        val id = uri.schemeSpecificPart.substringAfter('/', "").toIntOrNull()
+                        if (id != null) {
+                            SpeedDialManager(activity.applicationContext).delete(id)
+                            Toast.makeText(activity.applicationContext, R.string.speeddial_deleted, Toast.LENGTH_SHORT).show()
+                        }
+                        controller.loadUrl(data, "yuzu:speeddial")
+                        return true
+                    }
                     "home" -> {
                         if ("yuzu:home".equals(AppPrefs.home_page.get(), ignoreCase = true) || "yuzu://home".equals(AppPrefs.home_page.get(), ignoreCase = true)) {
                             AppPrefs.home_page.set("about:blank")

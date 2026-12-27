@@ -88,7 +88,7 @@ public class AppData {
             ToolbarActionManager toolbarManager = ToolbarActionManager.getInstance(context);
             toolbarManager.custombar1.add(SingleAction.makeInstance(SingleAction.GO_BACK));
             toolbarManager.custombar1.add(SingleAction.makeInstance(SingleAction.GO_FORWARD));
-            toolbarManager.custombar1.add(SingleAction.makeInstance(SingleAction.SHOW_BOOKMARK), SingleAction.makeInstance(SingleAction.SHOW_HISTORY));
+            toolbarManager.custombar1.add(SingleAction.makeInstance(SingleAction.GO_HOME), SingleAction.makeInstance(SingleAction.SHOW_HISTORY));
             toolbarManager.custombar1.add(SingleAction.makeInstance(SingleAction.TAB_LIST));
             toolbarManager.custombar1.add(SingleAction.makeInstance(SingleAction.OPEN_OPTIONS_MENU));
             toolbarManager.save(context);
