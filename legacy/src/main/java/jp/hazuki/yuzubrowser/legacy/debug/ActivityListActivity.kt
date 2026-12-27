@@ -36,7 +36,7 @@ class ActivityListActivity : ThemeActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.fragment_base)
-        title = "Debug mode"
+        title = getString(R.string.debug_mode)
 
         supportFragmentManager.beginTransaction()
                 .replace(R.id.container, ActivityListFragment())

@@ -67,7 +67,7 @@ class MainSettingsActivity : ThemeActivity(), PreferenceFragmentCompat.OnPrefere
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        menu.add("Debug mode").intent = Intent(this, DebugActivity::class.java)
+        menu.add(getString(R.string.debug_mode)).intent = Intent(this, DebugActivity::class.java)
         return super.onCreateOptionsMenu(menu)
     }
 

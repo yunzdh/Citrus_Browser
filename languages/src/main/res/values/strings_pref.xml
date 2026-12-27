@@ -477,4 +477,11 @@
     <string name="pref_page_background_white_info">If you have flickers when open a new tab or switching between tabs, disable it.</string>
     <string name="pref_abp_update_wifi_only">Auto-update filters over Wi-Fi only</string>
     <string name="pref_ad_block_disable_cosmetic_filtering">Disable cosmetic filtering</string>
+    <string name="debug_mode">Debug mode</string>
+    <string name="debug_file_browser">File browser</string>
+    <string name="debug_activity_list">Activity list</string>
+    <string name="debug_action_json">Action json string</string>
+    <string name="debug_action_list_json">Action list json string</string>
+    <string name="debug_language">Language</string>
+    <string name="debug_log_list">Log list</string>
 </resources>

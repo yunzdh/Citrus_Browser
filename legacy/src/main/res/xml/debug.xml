@@ -19,27 +19,27 @@
 
     <Preference
         android:key="file_list"
-        android:title="File browser"
+        android:title="@string/debug_file_browser"
         app:iconSpaceReserved="false" />
 
     <Preference
         android:key="activity_list"
-        android:title="Activity list"
+        android:title="@string/debug_activity_list"
         app:iconSpaceReserved="false" />
 
     <Preference
         android:key="action_json_string"
-        android:title="Action json string"
+        android:title="@string/debug_action_json"
         app:iconSpaceReserved="false" />
 
     <Preference
         android:key="action_list_json_string"
-        android:title="Action list json string"
+        android:title="@string/debug_action_list_json"
         app:iconSpaceReserved="false" />
 
     <Preference
         android:key="language"
-        android:title="Language"
+        android:title="@string/debug_language"
         app:iconSpaceReserved="false" />
 
 
@@ -52,7 +52,7 @@
             app:iconSpaceReserved="false" />
         <Preference
             android:key="log_list"
-            android:title="Log list"
+            android:title="@string/debug_log_list"
             app:iconSpaceReserved="false" />
         <Preference
             android:key="delete_log"
