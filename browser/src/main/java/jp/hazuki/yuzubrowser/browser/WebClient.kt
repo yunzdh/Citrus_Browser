@@ -545,7 +545,6 @@ class WebClient(
                         "speeddial/base.css" == action -> return speedDialHtml.baseCss
                         "speeddial/custom.css" == action -> return speedDialHtml.customCss
                         "speeddial/logo.webp" == action -> return speedDialHtml.logo
-                        action.startsWith("speeddial/logo-custom") -> return speedDialHtml.customLogo
                         action.startsWith("speeddial/background") -> return speedDialHtml.background
                         action.startsWith("speeddial/img/") -> return speedDialHtml.getImage(action)
                     }

@@ -57,9 +57,6 @@ class SpeedDialHtml(context: Context) {
     val background: WebResourceResponse?
         get() = HomeBackground.response(context)
 
-    val customLogo: WebResourceResponse?
-        get() = HomeCustom.logoResponse(context)
-
     val customCss: WebResourceResponse
         get() {
             val builder = StringBuilder(400)
@@ -103,56 +100,33 @@ class SpeedDialHtml(context: Context) {
                 1 -> builder.append(SMALL_ICON)
             }
 
-            // 定制 CSS last so it wins over theme/layout defaults
-            builder.append(
-                HomeCustom.css(
-                    HomeCustom.load(context), dark,
-                    HomeBackground.exists(context), HomeBackground.lastModified(context)
-                )
-            )
+            // Custom background image last so it wins over theme defaults:
+            // photo + translucent overlay keeps search/shortcuts readable.
+            if (HomeBackground.exists(context)) {
+                val overlay = if (dark) "rgba(0,0,0,.38)" else "rgba(255,255,255,.38)"
+                val nameColor = if (dark) "#fff" else "#333"
+                val shadow = if (dark) "0 1px 6px rgba(0,0,0,.8)" else "0 1px 6px rgba(255,255,255,.9)"
+                builder.append("body{background-image:url(\"yun:speeddial/background?v=")
+                    .append(HomeBackground.lastModified(context))
+                    .append("\");background-size:cover;background-position:center;")
+                    .append("background-repeat:no-repeat;background-attachment:fixed}")
+                    .append("body::before{content:\"\";position:fixed;inset:0;background:")
+                    .append(overlay).append(";pointer-events:none;z-index:0}")
+                    .append(".outer,.linkBox{position:relative;z-index:1}")
+                    .append(".name{color:").append(nameColor).append(";text-shadow:").append(shadow).append("}")
+                    .append(".logo{mix-blend-mode:normal;filter:drop-shadow(").append(shadow).append(")}")
+                    .append(".search{background-color:")
+                    .append(if (dark) "rgba(59,59,59,.65)" else "rgba(255,255,255,.65)").append("}")
+            }
 
             return getNoCacheResponse("text/css", builder)
         }
 
-    /** CSS for an unsaved draft config, used by the 定制 editor preview. */
-    fun previewCss(draft: HomeCustom.Config): String {
-        val builder = StringBuilder(800)
-        if (!AppPrefs.speeddial_show_search.get())
-            builder.append("#searchBox{display:none}")
-        val dark = AppPrefs.speeddial_dark_theme.get()
-        if (dark) builder.append(DARK_THEME)
-        builder.append(
-            HomeCustom.css(
-                draft, dark,
-                HomeBackground.exists(context), HomeBackground.lastModified(context)
-            )
-        )
-        return builder.toString()
-    }
-
-    /** Home HTML for a draft config (logo mode/text applied, not cached). */
-    fun previewHtml(draft: HomeCustom.Config): String =
-        buildHtml(draft).toString()
-
-    private fun buildHtml(config: HomeCustom.Config): StringBuilder {
+    private fun buildHtml(): StringBuilder {
         seedDefaultsIfEmpty()
         val index = manager.indexData
         val builder = StringBuilder(8000)
-        var start = getResourceString(context, R.raw.speeddial_start)
-        val defaultLogo = "<img class=\"logo\" src=\"yun:speeddial/logo.webp\" alt=\"Citrus\"/>"
-        start = when (config.logoMode) {
-            HomeCustom.LOGO_IMAGE ->
-                if (HomeCustom.logoExists(context))
-                    start.replace(defaultLogo,
-                        "<img class=\"logo\" src=\"yun:speeddial/logo-custom?v=" +
-                            HomeCustom.logoFile(context).lastModified() + "\" alt=\"Logo\"/>")
-                else start
-            HomeCustom.LOGO_TEXT -> start.replace(defaultLogo,
-                "<div class=\"logoText\">" + HtmlUtils.sanitize(config.logoText) + "</div>")
-            HomeCustom.LOGO_NONE -> start.replace(defaultLogo, "")
-            else -> start
-        }
-        builder.append(start)
+        builder.append(getResourceString(context, R.raw.speeddial_start))
 
         for ((id, url, title, updateTime) in index) {
             builder.append("<div class=\"box\" data-id=\"")
@@ -181,7 +155,7 @@ class SpeedDialHtml(context: Context) {
 
     private fun createCache(context: Context): CharSequence {
         val time = System.currentTimeMillis()
-        val builder = buildHtml(HomeCustom.load(context))
+        val builder = buildHtml()
 
         if (!cache.parentFile!!.exists())
             cache.parentFile!!.mkdirs()
@@ -245,7 +219,7 @@ class SpeedDialHtml(context: Context) {
         if (cacheIndex.exists() && cache.exists()) {
             try {
                 val time = IOUtils.readFile(cacheIndex, "UTF-8").toLong()
-                if (manager.listUpdateTime < time && HomeCustom.updatedAt(context) < time) {
+                if (manager.listUpdateTime < time) {
                     return getNoCacheResponse("text/html", FileInputStream(cache))
                 }
             } catch (e: NumberFormatException) {
@@ -286,7 +260,7 @@ class SpeedDialHtml(context: Context) {
     }
 
     companion object {
-        private const val FOLDER = "speeddial_v8"
+        private const val FOLDER = "speeddial_v9"
 
         private const val DARK_THEME = "body{background-color:#2a2a2a}.browserName{color:#f0f0f0}" +
                 ".logo{filter:none;mix-blend-mode:normal}" +
