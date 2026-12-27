@@ -22,7 +22,6 @@ import android.os.Looper
 import android.view.*
 import android.widget.*
 import jp.hazuki.yuzubrowser.core.utility.extensions.convertDpToFloatPx
-import jp.hazuki.yuzubrowser.core.utility.extensions.convertDpToPx
 import jp.hazuki.yuzubrowser.core.utility.utils.FontUtils
 import jp.hazuki.yuzubrowser.legacy.R
 import jp.hazuki.yuzubrowser.legacy.action.ActionList
@@ -36,7 +35,6 @@ typealias OnMenuCloseListener = () -> Unit
 
 class MenuWindow(context: ThemeActivity, actionList: ActionList, controller: ActionController, iconManager: ActionIconManager) : PopupWindow.OnDismissListener {
 
-    private val windowMargin = context.convertDpToPx(4)
     private val window = PopupWindow(context)
     private val handler = Handler(Looper.getMainLooper())
     private var locking = false
@@ -45,13 +43,13 @@ class MenuWindow(context: ThemeActivity, actionList: ActionList, controller: Act
     init {
         val inflater = LayoutInflater.from(context)
         val v = inflater.inflate(R.layout.drop_down_list, null) as ScrollView
-        val layout = v.findViewById<LinearLayout>(R.id.items)
+        val layout = v.findViewById<GridLayout>(R.id.items)
         val array = ActionNameArray(context)
 
         window.contentView = v
         window.isOutsideTouchable = true
         window.height = LinearLayout.LayoutParams.WRAP_CONTENT
-        window.width = LinearLayout.LayoutParams.WRAP_CONTENT
+        window.width = LinearLayout.LayoutParams.MATCH_PARENT
         window.setBackgroundDrawable(context.getDrawable(R.drawable.menu_drop_down_background))
         window.elevation = context.convertDpToFloatPx(10)
         window.setOnDismissListener(this)
@@ -70,7 +68,8 @@ class MenuWindow(context: ThemeActivity, actionList: ActionList, controller: Act
             val icon = child.findViewById<ImageView>(R.id.iconImageView)
             val name = child.findViewById<TextView>(R.id.actionNameTextView)
             if (fontSize >= 0) {
-                name.textSize = fontSize.toFloat()
+                // Grid cells are narrow; cap the label size so it stays on one line.
+                name.textSize = minOf(fontSize, 14).toFloat()
             }
             child.setOnClickListener {
                 controller.run(action)
@@ -82,7 +81,13 @@ class MenuWindow(context: ThemeActivity, actionList: ActionList, controller: Act
                 icon.visibility = View.GONE
             }
             name.text = action.toString(array)
-            layout.addView(child)
+            val params = GridLayout.LayoutParams(
+                GridLayout.spec(GridLayout.UNDEFINED),
+                GridLayout.spec(GridLayout.UNDEFINED, 1f)
+            )
+            params.width = 0
+            params.height = GridLayout.LayoutParams.WRAP_CONTENT
+            layout.addView(child, params)
         }
         if (AppPrefs.fullscreen.get()) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
@@ -100,24 +105,20 @@ class MenuWindow(context: ThemeActivity, actionList: ActionList, controller: Act
         }
     }
 
-    fun show(root: View, gravity: Int) {
-        if (!locking) {
-            //This is a magic!
-            window.isFocusable = false
-
-            window.showAtLocation(root, gravity, if (gravity and 0x110 != 0) windowMargin else 0, 0)
-
-            //Reset focusable
-            window.isFocusable = true
-        }
+    fun show(root: View, @Suppress("UNUSED_PARAMETER") gravity: Int) {
+        showBottomPanel(root)
     }
 
     fun showAsDropDown(anchor: View) {
+        showBottomPanel(anchor.rootView)
+    }
+
+    private fun showBottomPanel(root: View) {
         if (!locking) {
             //This is a magic!
             window.isFocusable = false
 
-            window.showAsDropDown(anchor)
+            window.showAtLocation(root, Gravity.BOTTOM, 0, 0)
 
             //Reset focusable
             window.isFocusable = true
