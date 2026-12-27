@@ -1,32 +1,45 @@
 # Citrus 浏览器
 
+轻快浏览器，底部网格菜单，无统计无追踪，干净好用。
 
-Citrus 浏览器是一款开源、功能强大的 Android 网页浏览器，支持自定义界面和自定义按钮，可以按自己的习惯打造专属浏览器。
+Citrus 是个人维护的 Android 浏览器，基于 Yuzu Browser 继续开发。装上即中文，日常使用简单直接。
+
+## 下载
+
+去 [Releases](https://github.com/yunzdh/Citrus_Browser/releases) 下载最新正式版 APK 安装。
+
+注意：测试版与正式版签名不同，不能互相覆盖安装。由测试版换正式版需先卸载测试版，浏览器数据会一并删除，请先备份书签。
 
 ## 特色
 
-- 默认使用百度搜索，搜索建议使用 Bing，也可在设置中切换 Google、DuckDuckGo 等
-- 自定义工具栏、菜单、手势和快速控制，所有操作都可以组合成「行为」
-- 支持自定义主题
-- 内置广告拦截
-- 支持阅读模式、稍后阅读、书签、历史记录、下载管理
-- 支持一键设为默认浏览器
+- Via 风格底部网格菜单，底栏、搜索框与菜单带磨砂效果
+- 主页圆形快捷方式，书签可直接添加到主页，长按删除
+- 自定义主页背景，底栏中间一键回主页
+- 搜索引擎在底部展开菜单里快速切换
+- 广告拦截规则可选择自动更新订阅
+- 下载支持断点续传
+- 书签、历史、阅读模式、稍后阅读齐全
+- 已移除 Firebase 统计，不收集使用数据
+- 自定义工具栏、菜单、手势与主题
+
+## 与上游的区别
+
+上游 Yuzu Browser 已停止维护。Citrus 在其基础上修复安全与稳定性问题，汉化界面与帮助，改底部网格菜单和主页，补下载续传、广告规则更新与搜索引擎切换，并移除统计服务。
 
 ## 运行环境
 
 - Android 6.0（API 23）及以上
-- 当前版本：6.0.2
-- 包名：`com.yunjuzi.wm`（debug 与 release 相同）
+- 包名：`com.yunjuzi.wm`
 
 ## 构建
 
 需要 JDK 17 和 Android SDK。
 
-    $ git clone <你的仓库地址>
-    $ cd cloudBrowser
+    $ git clone https://github.com/yunzdh/Citrus_Browser.git
+    $ cd Citrus_Browser
     $ ./gradlew assembleRelease
 
-debug 版本使用 `./gradlew assembleDebug`，生成的 APK 文件名格式为 `包名_v版本名_版本号.apk`。
+测试版使用 `./gradlew assembleDebug`。
 
 ## 项目结构
 
