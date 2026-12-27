@@ -69,6 +69,9 @@ allprojects {
         google()
         maven { url "https://plugins.gradle.org/m2/" }
         maven { url "https://maven.aliyun.com/repository/public" }
+        // Some modules (e.g. adblock) depend on JitPack artifacts
+        // (MaterialScrollBar) without declaring the repo themselves.
+        maven { url 'https://jitpack.io' }
     }
 }
 
