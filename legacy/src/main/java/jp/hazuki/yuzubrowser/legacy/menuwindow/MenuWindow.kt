@@ -36,6 +36,11 @@ import jp.hazuki.yuzubrowser.search.repository.SearchUrlManager
 import jp.hazuki.yuzubrowser.ui.BrowserApplication
 import jp.hazuki.yuzubrowser.ui.app.ThemeActivity
 import jp.hazuki.yuzubrowser.ui.settings.AppPrefs
+import jp.hazuki.yuzubrowser.ui.widget.FrostedGlass
+import eightbitlab.com.blurview.BlurView
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
+import android.util.TypedValue
 
 typealias OnMenuCloseListener = () -> Unit
 
@@ -48,15 +53,31 @@ class MenuWindow(context: ThemeActivity, actionList: ActionList, controller: Act
 
     init {
         val inflater = LayoutInflater.from(context)
-        val v = inflater.inflate(R.layout.drop_down_list, null) as ScrollView
+        val v = inflater.inflate(R.layout.drop_down_list, null) as BlurView
         val layout = v.findViewById<GridLayout>(R.id.items)
+
+        // Frosted glass panel: blur the page behind the menu under a
+        // translucent tint of the theme background color.
+        val bgValue = TypedValue()
+        context.theme.resolveAttribute(android.R.attr.colorBackground, bgValue, true)
+        val bgColor = if (bgValue.type in TypedValue.TYPE_FIRST_COLOR_INT..TypedValue.TYPE_LAST_COLOR_INT)
+            bgValue.data else Color.WHITE
+        val decor = context.window.decorView as? ViewGroup
+        if (decor != null) {
+            FrostedGlass.setup(v, decor,
+                FrostedGlass.translucent(bgColor, 0xB8),
+                frameClearDrawable = decor.background)
+        } else {
+            FrostedGlass.setOverlayColor(v, FrostedGlass.translucent(bgColor, 0xE6))
+        }
+        FrostedGlass.roundTopCorners(v, context.convertDpToFloatPx(24))
         val array = ActionNameArray(context)
 
         window.contentView = v
         window.isOutsideTouchable = true
         window.height = LinearLayout.LayoutParams.WRAP_CONTENT
         window.width = LinearLayout.LayoutParams.MATCH_PARENT
-        window.setBackgroundDrawable(context.getDrawable(R.drawable.menu_drop_down_background))
+        window.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         window.elevation = context.convertDpToFloatPx(10)
         window.setOnDismissListener(this)
         window.contentView.isFocusableInTouchMode = true

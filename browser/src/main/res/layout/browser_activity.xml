@@ -34,7 +34,7 @@
                 android:id="@+id/coordinator"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
-                android:layout_above="@+id/bottomAlwaysToolbar"
+                android:layout_above="@+id/bottomAlwaysToolbarFrame"
                 android:layout_alignParentTop="true"
                 android:layout_toLeftOf="@+id/rightToolbar"
                 android:layout_toRightOf="@+id/leftToolbar"
@@ -141,36 +141,70 @@
                     android:orientation="vertical"
                     app:layout_behavior="jp.hazuki.yuzubrowser.browser.behavior.BottomBarBehavior">
 
-                    <LinearLayout
-                        android:id="@+id/bottomAlwaysOverlayToolbar"
-                        style="@style/ToolbarStyle"
+                    <FrameLayout
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical" />
+                        android:layout_height="wrap_content">
 
-                    <LinearLayout
-                        android:id="@+id/bottomOverlayToolbar"
-                        style="@style/ToolbarStyle"
+                        <eightbitlab.com.blurview.BlurView
+                            android:id="@+id/bottomAlwaysOverlayBlur"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent" />
+
+                        <LinearLayout
+                            android:id="@+id/bottomAlwaysOverlayToolbar"
+                            style="@style/ToolbarStyle"
+                            android:background="@android:color/transparent"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical" />
+                    </FrameLayout>
+
+                    <FrameLayout
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical" />
+                        android:layout_height="wrap_content">
+
+                        <eightbitlab.com.blurview.BlurView
+                            android:id="@+id/bottomOverlayBlur"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent" />
+
+                        <LinearLayout
+                            android:id="@+id/bottomOverlayToolbar"
+                            style="@style/ToolbarStyle"
+                            android:background="@android:color/transparent"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical" />
+                    </FrameLayout>
 
                 </LinearLayout>
 
 
             </jp.hazuki.yuzubrowser.ui.widget.CustomCoordinatorLayout>
 
-            <LinearLayout
-                android:id="@+id/bottomAlwaysToolbar"
-                style="@style/ToolbarStyle"
+            <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:id="@+id/bottomAlwaysToolbarFrame"
                 android:layout_alignParentBottom="true"
                 android:layout_gravity="bottom"
                 android:layout_toLeftOf="@+id/rightToolbar"
                 android:layout_toRightOf="@+id/leftToolbar"
-                android:orientation="vertical"
-                tools:ignore="RtlHardcoded" />
+                tools:ignore="RtlHardcoded">
+
+                <eightbitlab.com.blurview.BlurView
+                    android:id="@+id/bottomAlwaysBlur"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+                <LinearLayout
+                    android:id="@+id/bottomAlwaysToolbar"
+                    style="@style/ToolbarStyle"
+                    android:background="@android:color/transparent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </FrameLayout>
 
 
             <LinearLayout

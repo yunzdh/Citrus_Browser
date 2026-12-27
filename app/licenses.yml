@@ -666,3 +666,9 @@
   license: The Apache Software License, Version 2.0
   licenseUrl: https://www.apache.org/licenses/LICENSE-2.0.txt
   url: https://github.com/Kotlin/kotlinx.coroutines
+- artifact: com.github.Dimezis:BlurView:+
+  name: BlurView
+  copyrightHolder: Dima Saviuk
+  license: The Apache Software License, Version 2.0
+  licenseUrl: http://www.apache.org/licenses/LICENSE-2.0.txt
+  url: https://github.com/Dimezis/BlurView

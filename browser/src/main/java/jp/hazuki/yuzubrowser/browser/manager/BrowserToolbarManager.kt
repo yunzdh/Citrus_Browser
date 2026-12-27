@@ -20,7 +20,6 @@ import android.animation.ObjectAnimator
 import android.content.Context
 import android.content.res.Configuration
 import android.graphics.Rect
-import android.graphics.drawable.ColorDrawable
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
@@ -49,6 +48,7 @@ import jp.hazuki.yuzubrowser.legacy.toolbar.main.*
 import jp.hazuki.yuzubrowser.legacy.utils.view.tab.TabLayout
 import jp.hazuki.yuzubrowser.ui.settings.AppPrefs
 import jp.hazuki.yuzubrowser.ui.theme.ThemeData
+import jp.hazuki.yuzubrowser.ui.widget.FrostedGlass
 import jp.hazuki.yuzubrowser.webview.CustomWebView
 import kotlin.math.max
 import kotlin.math.min
@@ -65,6 +65,18 @@ open class BrowserToolbarManager(
     override val progressBar = ProgressToolBar(context, requestCallback)
     override val customBar = CustomToolbar(context, controller, iconManager, requestCallback)
     private var mIsWebToolbarCombined = false
+    private var lastToolbarColor: Int = 0
+
+    private fun applyBottomFrostTint(color: Int) {
+        if (color == 0) return
+        FrostedGlass.setOverlayColor(binding.bottomAlwaysBlur,
+            FrostedGlass.translucent(color, FROST_ALPHA_ALWAYS))
+        val overlayAlpha = AppPrefs.overlay_bottom_alpha.get()
+        FrostedGlass.setOverlayColor(binding.bottomOverlayBlur,
+            FrostedGlass.translucent(color, overlayAlpha))
+        FrostedGlass.setOverlayColor(binding.bottomAlwaysOverlayBlur,
+            FrostedGlass.translucent(color, overlayAlpha))
+    }
 
     override val findOnPage: View
         get() = binding.find.root
@@ -81,13 +93,23 @@ open class BrowserToolbarManager(
     }
 
     companion object {
+        private const val FROST_ALPHA_ALWAYS = 0xCC
         private val TOOLBAR_LAYOUT_PARAMS = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT)
     }
 
     init {
         binding.apply {
-            bottomAlwaysToolbar.background =
-                ColorDrawable(context.getResColor(R.color.deep_gray))
+            // Frosted glass: blur the page behind the bottom bars under a
+            // translucent tint of the toolbar color.
+            val frostTint = FrostedGlass.translucent(
+                context.getResColor(R.color.deep_gray), FROST_ALPHA_ALWAYS)
+            FrostedGlass.setup(bottomAlwaysBlur, superFrameLayout, frostTint)
+            FrostedGlass.setup(bottomOverlayBlur, superFrameLayout,
+                FrostedGlass.translucent(context.getResColor(R.color.deep_gray),
+                    AppPrefs.overlay_bottom_alpha.get()))
+            FrostedGlass.setup(bottomAlwaysOverlayBlur, superFrameLayout,
+                FrostedGlass.translucent(context.getResColor(R.color.deep_gray),
+                    AppPrefs.overlay_bottom_alpha.get()))
 
             bottomAlwaysOverlayToolbarPadding.addOnLayoutChangeListener { _, _, top, _, bottom, _, _, _, _ ->
                 bottomAlwaysOverlayToolbarPadding.height = bottom - top
@@ -177,8 +199,7 @@ open class BrowserToolbarManager(
         } else {
             AppBarLayout.LayoutParams.SCROLL_FLAG_SCROLL or AppBarLayout.LayoutParams.SCROLL_FLAG_ENTER_ALWAYS
         }
-        binding.bottomOverlayToolbar.background.alpha = AppPrefs.overlay_bottom_alpha.get()
-        binding.bottomAlwaysOverlayToolbar.background.alpha = AppPrefs.overlay_bottom_alpha.get()
+        applyBottomFrostTint(lastToolbarColor)
     }
 
     override fun onThemeChanged(themeData: ThemeData?) {
@@ -190,28 +211,31 @@ open class BrowserToolbarManager(
         binding.apply {
             if (themeData != null && themeData.toolbarBackgroundColor != 0) {
                 topToolbar.setBackgroundColor(themeData.toolbarBackgroundColor)
-                bottomOverlayToolbar.setBackgroundColor(themeData.toolbarBackgroundColor)
-                bottomAlwaysOverlayToolbar.setBackgroundColor(themeData.toolbarBackgroundColor)
+                bottomOverlayToolbar.setBackgroundColor(android.graphics.Color.TRANSPARENT)
+                bottomAlwaysOverlayToolbar.setBackgroundColor(android.graphics.Color.TRANSPARENT)
                 webToolbarLayout.setBackgroundColor(themeData.toolbarBackgroundColor)
                 fixedWebToolbarLayout.setBackgroundColor(themeData.toolbarBackgroundColor)
                 leftToolbar.setBackgroundColor(themeData.toolbarBackgroundColor)
                 rightToolbar.setBackgroundColor(themeData.toolbarBackgroundColor)
                 topAlwaysToolbar.setBackgroundColor(themeData.toolbarBackgroundColor)
-                bottomToolbarAlwaysLayout.setBackgroundColor(themeData.toolbarBackgroundColor)
+                bottomToolbarAlwaysLayout.setBackgroundColor(android.graphics.Color.TRANSPARENT)
             } else {
                 topToolbar.setBackgroundResource(R.color.deep_gray)
-                bottomOverlayToolbar.setBackgroundResource(R.color.deep_gray)
-                bottomAlwaysOverlayToolbar.setBackgroundResource(R.color.deep_gray)
+                bottomOverlayToolbar.setBackgroundColor(android.graphics.Color.TRANSPARENT)
+                bottomAlwaysOverlayToolbar.setBackgroundColor(android.graphics.Color.TRANSPARENT)
                 webToolbarLayout.setBackgroundResource(R.color.deep_gray)
                 fixedWebToolbarLayout.setBackgroundResource(R.color.deep_gray)
                 leftToolbar.setBackgroundResource(R.color.deep_gray)
                 rightToolbar.setBackgroundResource(R.color.deep_gray)
                 topAlwaysToolbar.setBackgroundResource(R.color.deep_gray)
-                bottomToolbarAlwaysLayout.setBackgroundResource(R.color.deep_gray)
+                bottomToolbarAlwaysLayout.setBackgroundColor(android.graphics.Color.TRANSPARENT)
             }
 
-            bottomOverlayToolbar.background.alpha = AppPrefs.overlay_bottom_alpha.get()
-            bottomAlwaysOverlayToolbar.background.alpha = AppPrefs.overlay_bottom_alpha.get()
+            lastToolbarColor = if (themeData != null && themeData.toolbarBackgroundColor != 0)
+                themeData.toolbarBackgroundColor
+            else
+                bottomAlwaysBlur.context.getResColor(R.color.deep_gray)
+            applyBottomFrostTint(lastToolbarColor)
 
             for (i in 0 until bottomToolbarAlwaysLayout.childCount) {
                 (bottomOverlayToolbar.getChildAt(i) as? SubToolbar)?.run {

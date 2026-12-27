@@ -74,6 +74,8 @@ dependencies {
     implementation Libs.moshi
     kapt Libs.moshiCodeGen
 
+    // Frosted-glass backdrop blur for bottom bar / menu (Dimezis/BlurView, JitPack)
+    api 'com.github.Dimezis:BlurView:version-2.0.3'
     implementation Libs.kotlin_stdlib
     implementation Libs.kotlin_coroutines
     implementation Libs.kotlin_coroutines_android
