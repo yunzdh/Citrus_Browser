@@ -168,7 +168,7 @@ class BrowserSettingsFragment : YuzuPreferenceFragment() {
 
         override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
             val uri = requireArguments().getString(ARG_URI)
-            val selection = if (uri.isNullOrEmpty() || uri == DEFAULT_DOWNLOAD_PATH) 0 else 1
+            val selection = if (uri.isNullOrEmpty() || uri == DEFAULT_DOWNLOAD_PATH || uri == "yuzu://download") 0 else 1
             val items = arrayOf(getString(R.string.default_text), getString(R.string.custom))
 
             return AlertDialog.Builder(requireActivity())

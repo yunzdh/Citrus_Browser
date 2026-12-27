@@ -304,6 +304,11 @@ class WebClient(
     }
 
     fun loadUrl(tab: MainTabData, url: String, handleOpenInBrowser: Boolean) {
+        // Legacy yuzu: internal URLs (typed, bookmarked or stored home page) map to yun:
+        if (url.startsWith("yuzu:", ignoreCase = true)) {
+            loadUrl(tab, "yun:" + url.substring(5), handleOpenInBrowser)
+            return
+        }
         if (tab.isNavLock && !url.shouldLoadSameTabUser()) {
             controller.performNewTabLink(BrowserManager.LOAD_URL_TAB_NEW_RIGHT, tab, url, TabType.WINDOW)
             return
@@ -332,6 +337,11 @@ class WebClient(
     private val mWebViewClient = object : CustomWebViewClient() {
         override fun shouldOverrideUrlLoading(web: CustomWebView, url: String, uri: Uri): Boolean {
             val data = controller.getTabOrNull(web) ?: return true
+
+            if (url.startsWith("yuzu:", ignoreCase = true)) {
+                loadUrl(data, url, false)
+                return true
+            }
 
             val patternResult = checkLoadPagePatternMatch(data, url, false)
 
@@ -485,7 +495,7 @@ class WebClient(
         }
 
         override fun onReceivedError(view: CustomWebView, errorCode: Int, description: CharSequence, url: Uri) {
-            if (errorCode == ERROR_UNSUPPORTED_SCHEME && url.toString().equals("yuzu:speeddial", true)) {
+            if (errorCode == ERROR_UNSUPPORTED_SCHEME && (url.toString().equals("yun:speeddial", true) || url.toString().equals("yuzu:speeddial", true))) {
                 view.view.postDelayed({ view.reload() }, 50)
             }
         }
@@ -523,7 +533,7 @@ class WebClient(
         }
 
         override fun shouldInterceptRequest(web: CustomWebView, request: WebResourceRequest): WebResourceResponse? {
-            if ("yuzu".equals(request.url.scheme, ignoreCase = true)) {
+            if ("yun".equals(request.url.scheme, ignoreCase = true) || "yuzu".equals(request.url.scheme, ignoreCase = true)) {
                 if (request.url.isHelpUrl()) {
                     return request.url.getHelpResponse(activity)
                 }
@@ -588,7 +598,7 @@ class WebClient(
     fun checkLoadPagePatternMatch(tab: MainTabData, url: String?, handleOpenInBrowser: Boolean): Boolean {
         if (url == null) return false
 
-        if (url.startsWith("yuzu://help")) {
+        if (url.startsWith("yun://help") || url.startsWith("yuzu://help")) {
             if (!tab.mWebView.webSettings.javaScriptEnabled) {
                 if (tab.resetAction == null) {
                     tab.resetAction = WebSettingResetAction(tab)
@@ -614,7 +624,7 @@ class WebClient(
         var normalSettings = true
         var changeSetting = false
 
-        if (url.startsWith("yuzu://help")) {
+        if (url.startsWith("yun://help") || url.startsWith("yuzu://help")) {
             normalSettings = false
             changeSetting = true
         }
@@ -925,7 +935,7 @@ class WebClient(
                     Logger.e(TAG, "Can't resolve intent://", e)
                 }
             }
-            "yuzu" -> {
+            "yun", "yuzu" -> {
                 var action = uri.schemeSpecificPart
 
                 val intent: Intent
@@ -971,11 +981,11 @@ class WebClient(
                             SpeedDialManager(activity.applicationContext).delete(id)
                             Toast.makeText(activity.applicationContext, R.string.speeddial_deleted, Toast.LENGTH_SHORT).show()
                         }
-                        controller.loadUrl(data, "yuzu:speeddial")
+                        controller.loadUrl(data, "yun:speeddial")
                         return true
                     }
                     "home" -> {
-                        if ("yuzu:home".equals(AppPrefs.home_page.get(), ignoreCase = true) || "yuzu://home".equals(AppPrefs.home_page.get(), ignoreCase = true)) {
+                        if ("yun:home".equals(AppPrefs.home_page.get(), ignoreCase = true) || "yun://home".equals(AppPrefs.home_page.get(), ignoreCase = true) || "yuzu:home".equals(AppPrefs.home_page.get(), ignoreCase = true) || "yuzu://home".equals(AppPrefs.home_page.get(), ignoreCase = true)) {
                             AppPrefs.home_page.set("about:blank")
                             AppPrefs.commit(activity, AppPrefs.home_page)
                         }
@@ -1218,7 +1228,7 @@ class WebClient(
     }
 
     fun String.isSpeedDialUrl(): Boolean {
-        return "yuzu:speeddial".equals(this, ignoreCase = true)
+        return "yun:speeddial".equals(this, ignoreCase = true) || "yuzu:speeddial".equals(this, ignoreCase = true)
     }
 
     companion object {

@@ -56,8 +56,8 @@ public class ToolbarActionManager extends SoftButtonActionArrayManagerBase {
         SharedPreferences prefs = context.getSharedPreferences("citrus_toolbar", Context.MODE_PRIVATE);
         if (prefs.getBoolean("middle_home_migrated", false)) return;
         prefs.edit().putBoolean("middle_home_migrated", true).apply();
-        if (custombar1.list.size() < 3) return;
-        SoftButtonActionFile middle = custombar1.list.get(2);
+        if (custombar1.getList().size() < 3) return;
+        SoftButtonActionFile middle = custombar1.getList().get(2);
         if (middle.press.size() == 1 && middle.press.get(0).getId() == SingleAction.SHOW_BOOKMARK
                 && middle.lpress.size() == 1 && middle.lpress.get(0).getId() == SingleAction.SHOW_HISTORY) {
             middle.press.clear();

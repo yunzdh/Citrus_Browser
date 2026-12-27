@@ -68,7 +68,7 @@ val Context.density: Float
 
 fun Context.getRealUserAgent(ua: String?, isFakeChrome: Boolean): String? {
     return when {
-        ua == USER_AGENT_PC -> {
+        ua == USER_AGENT_PC || ua == "yuzu://useragent/type/pc" -> {
             if (isFakeChrome) {
                 getChromePcUserAgent()
             } else {

@@ -114,7 +114,7 @@ class SpeedDialHtml(context: Context) {
                 .append(HtmlUtils.sanitize(title))
                 .append("\"><a href=\"")
                 .append(HtmlUtils.sanitize(url))
-                .append("\"><img src=\"yuzu:speeddial/img/")
+                .append("\"><img src=\"yun:speeddial/img/")
                 .append(id)
                 .append("?")
                 .append(updateTime)
@@ -123,7 +123,7 @@ class SpeedDialHtml(context: Context) {
                 .append("</div></a></div>")
         }
 
-        builder.append("<div class=\"box\"><a href=\"yuzu:speeddial-add\">")
+        builder.append("<div class=\"box\"><a href=\"yun:speeddial-add\">")
             .append("<div class=\"addIcon\">+</div><div class=\"name\">")
             .append(HtmlUtils.sanitize(context.getString(R.string.speeddial_add)))
             .append("</div></a></div>")
@@ -233,7 +233,7 @@ class SpeedDialHtml(context: Context) {
     }
 
     companion object {
-        private const val FOLDER = "speeddial_v6"
+        private const val FOLDER = "speeddial_v7"
 
         private const val DARK_THEME = "body{background-color:#2a2a2a}.browserName{color:#f0f0f0}" +
                 ".logo{filter:none;mix-blend-mode:normal}" +
