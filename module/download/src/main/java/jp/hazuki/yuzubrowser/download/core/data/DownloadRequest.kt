@@ -26,5 +26,9 @@ class DownloadRequest(
     val referrer: String?,
     val userAgent: String?,
     val defaultExt: String?,
-    var isScopedStorageMode: Boolean = false
+    var isScopedStorageMode: Boolean = false,
+    // True when restarting a paused/failed download. The paused flag itself
+    // is cleared from DownloadFileInfo.state before the download starts, so
+    // the downloader needs this to know a partial file may be resumed.
+    var isResume: Boolean = false
 ) : Parcelable

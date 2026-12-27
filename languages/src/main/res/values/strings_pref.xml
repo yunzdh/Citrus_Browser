@@ -475,6 +475,8 @@
     <string name="pref_bookmark_overflow">Item options menu settings</string>
     <string name="pref_page_background_white">Make the browser background white</string>
     <string name="pref_page_background_white_info">If you have flickers when open a new tab or switching between tabs, disable it.</string>
+    <string name="pref_abp_auto_update">Auto-update ad block filters</string>
+    <string name="pref_abp_auto_update_summary">When off, filters are only updated manually</string>
     <string name="pref_abp_update_wifi_only">Auto-update filters over Wi-Fi only</string>
     <string name="pref_ad_block_disable_cosmetic_filtering">Disable cosmetic filtering</string>
     <string name="debug_mode">Debug mode</string>

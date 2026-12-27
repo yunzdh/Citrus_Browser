@@ -312,6 +312,8 @@
     <string name="suggest_histories">Show history</string>
     <string name="suggest_bookmarks">Show bookmark</string>
     <string name="search_engine_error">Search engine not found</string>
+    <string name="menu_search_engine">Search engine</string>
+    <string name="search_engine_switched">Switched to %1$s</string>
     <string name="permission_request">Permission request</string>
     <string name="permission_request_mes">%1$s\n\nwould like to use:\n\n%2$s</string>
     <string name="camera">Camera</string>

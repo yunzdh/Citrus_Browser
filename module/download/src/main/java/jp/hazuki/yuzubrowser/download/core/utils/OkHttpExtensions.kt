@@ -84,7 +84,21 @@ val Response.contentLength: Long
 val Response.isResumable: Boolean
     get() {
         val range = header("Accept-Ranges")
-        return range == "bytes"
+        return range.equals("bytes", ignoreCase = true)
+    }
+
+// "Content-Range: bytes 200-999/1000" -> 200, "bytes */1000" -> null
+val Response.contentRangeStart: Long?
+    get() {
+        val range = header("Content-Range") ?: return null
+        return range.substringAfter(' ').substringBefore('-').toLongOrNull()
+    }
+
+// "Content-Range: bytes 200-999/1000" -> 1000, "bytes 200-999/*" -> null
+val Response.contentRangeTotal: Long?
+    get() {
+        val range = header("Content-Range") ?: return null
+        return range.substringAfter('/', "").toLongOrNull()
     }
 
 val Response.mimeType: String

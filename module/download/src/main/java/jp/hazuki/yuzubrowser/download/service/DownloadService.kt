@@ -38,6 +38,7 @@ import jp.hazuki.yuzubrowser.download.core.data.DownloadFileInfo
 import jp.hazuki.yuzubrowser.download.core.data.DownloadRequest
 import jp.hazuki.yuzubrowser.download.core.data.MetaData
 import jp.hazuki.yuzubrowser.download.core.downloader.Downloader
+import jp.hazuki.yuzubrowser.download.core.utils.checkFlag
 import jp.hazuki.yuzubrowser.download.core.utils.getNotificationString
 import jp.hazuki.yuzubrowser.download.core.utils.registerMediaScanner
 import jp.hazuki.yuzubrowser.download.repository.DownloadsDao
@@ -231,6 +232,7 @@ class DownloadService : Service(), ServiceClient.ServiceClientListener {
         private val notification = NotificationCompat.Builder(this@DownloadService, NOTIFICATION_CHANNEL_DOWNLOAD_NOTIFY)
         private val bigTextStyle = NotificationCompat.BigTextStyle()
 
+        @Volatile
         private var downloader: Downloader? = null
 
         private var isActionAdded = false
@@ -244,7 +246,30 @@ class DownloadService : Service(), ServiceClient.ServiceClientListener {
             prepareThread(wakelock)
 
 
-            if (checkValidRootDir(info.root)) {
+            // Remember this before the state is reset to DOWNLOADING below:
+            // a paused/failed download resumes from its partial file.
+            request.isResume = info.id != 0L && info.checkFlag(DownloadFileInfo.STATE_PAUSED)
+
+            if (request.isResume && root.exists() && root.isFile) {
+                // Resuming a scoped storage download: root is the MediaStore
+                // file holding the partial download, not a directory. Keep
+                // writing to it (appended to by the downloader) instead of
+                // inserting a new item.
+                request.isScopedStorageMode = true
+                if (!root.canWrite()) {
+                    failedCheckFolder(info, R.string.download_failed_root_not_writable)
+                    endThreaded(wakelock)
+                    return
+                }
+                val values = ContentValues().apply {
+                    put(MediaStore.Downloads.IS_PENDING, 1)
+                }
+                try {
+                    contentResolver.update(info.root, values, null, null)
+                } catch (e: IllegalStateException) {
+                    if (Build.MANUFACTURER != "samsung") throw e
+                }
+            } else if (checkValidRootDir(info.root)) {
                 if (!root.exists()) {
                     failedCheckFolder(info, R.string.download_failed_root_not_exists)
                     endThreaded(wakelock)
@@ -256,7 +281,6 @@ class DownloadService : Service(), ServiceClient.ServiceClientListener {
                 }
             } else {
                 request.isScopedStorageMode = true
-                info.resumable = false
 
                 val values = ContentValues().apply {
                     put(MediaStore.Downloads.DISPLAY_NAME, info.name)
@@ -288,14 +312,41 @@ class DownloadService : Service(), ServiceClient.ServiceClientListener {
 
             downloader.downloadListener = this
 
+            // Pause/cancel pressed while the metadata was still loading.
+            when {
+                isAbort -> downloader.abort()
+                pendingCancel -> downloader.cancel()
+                pendingPause -> downloader.pause()
+            }
+
             downloader.download()
 
             endThreaded(wakelock)
         }
 
-        fun cancel() = downloader?.cancel()
+        @Volatile
+        private var pendingCancel = false
 
-        fun pause() = downloader?.pause()
+        @Volatile
+        private var pendingPause = false
+
+        fun cancel() {
+            val downloader = downloader
+            if (downloader != null) {
+                downloader.cancel()
+            } else {
+                pendingCancel = true
+            }
+        }
+
+        fun pause() {
+            val downloader = downloader
+            if (downloader != null) {
+                downloader.pause()
+            } else {
+                pendingPause = true
+            }
+        }
 
         fun abort() {
             downloader?.abort()
@@ -352,7 +403,9 @@ class DownloadService : Service(), ServiceClient.ServiceClientListener {
         }
 
         override fun onFileDownloadFailed(info: DownloadFileInfo, cause: String?) {
-            if (request.isScopedStorageMode) {
+            // Keep the partial file when the download can be resumed
+            // (STATE_PAUSED flag set); it stays IS_PENDING in MediaStore.
+            if (request.isScopedStorageMode && !info.checkFlag(DownloadFileInfo.STATE_PAUSED)) {
                 val file = root
                 if (file.exists()) {
                     contentResolver.delete(file.uri, null, null)
@@ -380,7 +433,7 @@ class DownloadService : Service(), ServiceClient.ServiceClientListener {
 
         override fun onFileDownloadAbort(info: DownloadFileInfo) {
             downloadsDao.update(info)
-            if (info.state == DownloadFileInfo.STATE_PAUSED) {
+            if (info.checkFlag(DownloadFileInfo.STATE_PAUSED)) {
                 NotificationCompat.Builder(this@DownloadService, NOTIFICATION_CHANNEL_DOWNLOAD_NOTIFY).run {
                     setOngoing(false)
                     setContentTitle(info.name)

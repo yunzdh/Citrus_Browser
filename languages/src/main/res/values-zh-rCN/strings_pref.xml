@@ -455,6 +455,8 @@
     <string name="pref_translation">翻译</string>
     <string name="pref_translators">Tarlafic</string>
     <string name="adblock_file_large_mes">由于文件大小超过 1 MB，无法进行预览和编辑。\n要导入吗？</string>
+    <string name="pref_abp_auto_update">自动更新广告规则</string>
+    <string name="pref_abp_auto_update_summary">关闭后仅手动更新广告规则</string>
     <string name="debug_mode">调试模式</string>
     <string name="debug_file_browser">文件浏览器</string>
     <string name="debug_activity_list">活动列表</string>

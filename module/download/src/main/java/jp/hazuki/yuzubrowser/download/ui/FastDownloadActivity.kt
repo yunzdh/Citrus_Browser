@@ -117,7 +117,6 @@ class FastDownloadActivity : ThemeActivity() {
 
         if (!checkValidRootDir(root.uri)) {
             file.request.isScopedStorageMode = true
-            info.resumable = false
 
             val values = ContentValues().apply {
                 put(MediaStore.Downloads.DISPLAY_NAME, info.name)

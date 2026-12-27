@@ -52,7 +52,14 @@
         android:title="@string/pref_ad_block_disable_cosmetic_filtering" />
 
     <SwitchPreferenceCompat
+        android:key="abpAutoUpdate"
+        android:defaultValue="true"
+        android:title="@string/pref_abp_auto_update"
+        android:summary="@string/pref_abp_auto_update_summary" />
+
+    <SwitchPreferenceCompat
         android:key="abpUpdateWifiOnly"
+        android:dependency="abpAutoUpdate"
         android:title="@string/pref_abp_update_wifi_only" />
 
 </PreferenceScreen>

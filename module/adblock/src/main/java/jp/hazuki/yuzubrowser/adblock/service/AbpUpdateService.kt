@@ -267,8 +267,10 @@ class AbpUpdateService : JobIntentService() {
 
         fun updateAll(context: Context, forceUpdate: Boolean = false, result: UpdateResult? = null) {
             if (!forceUpdate) {
+                if (!AppPrefs.abpAutoUpdate.get()) return
+
                 val prefs = AdBlockPref.get(context.applicationContext)
-                if (prefs.abpNextUpdateTime < System.currentTimeMillis()) return
+                if (prefs.abpNextUpdateTime > System.currentTimeMillis()) return
 
                 if (AppPrefs.abpUpdateWifiOnly.get()) {
                     val cm = context.getSystemService<ConnectivityManager>()!!

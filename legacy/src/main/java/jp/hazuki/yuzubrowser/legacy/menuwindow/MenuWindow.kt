@@ -16,11 +16,13 @@
 
 package jp.hazuki.yuzubrowser.legacy.menuwindow
 
+import android.graphics.drawable.Drawable
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.view.*
 import android.widget.*
+import androidx.appcompat.app.AlertDialog
 import jp.hazuki.yuzubrowser.core.utility.extensions.convertDpToFloatPx
 import jp.hazuki.yuzubrowser.core.utility.utils.FontUtils
 import jp.hazuki.yuzubrowser.legacy.R
@@ -28,6 +30,10 @@ import jp.hazuki.yuzubrowser.legacy.action.ActionList
 import jp.hazuki.yuzubrowser.legacy.action.ActionNameArray
 import jp.hazuki.yuzubrowser.legacy.action.manager.ActionController
 import jp.hazuki.yuzubrowser.legacy.action.manager.ActionIconManager
+import jp.hazuki.yuzubrowser.search.model.provider.SearchSuggestProviders
+import jp.hazuki.yuzubrowser.search.model.provider.SearchUrl
+import jp.hazuki.yuzubrowser.search.repository.SearchUrlManager
+import jp.hazuki.yuzubrowser.ui.BrowserApplication
 import jp.hazuki.yuzubrowser.ui.app.ThemeActivity
 import jp.hazuki.yuzubrowser.ui.settings.AppPrefs
 
@@ -63,7 +69,8 @@ class MenuWindow(context: ThemeActivity, actionList: ActionList, controller: Act
         }
 
         val fontSize = FontUtils.getTextSize(AppPrefs.font_size.menu.get())
-        for (action in actionList) {
+
+        fun addMenuItem(iconDrawable: Drawable?, label: String, onClick: () -> Unit) {
             val child = inflater.inflate(R.layout.menu_list_item, v, false)
             val icon = child.findViewById<ImageView>(R.id.iconImageView)
             val name = child.findViewById<TextView>(R.id.actionNameTextView)
@@ -72,15 +79,15 @@ class MenuWindow(context: ThemeActivity, actionList: ActionList, controller: Act
                 name.textSize = minOf(fontSize, 14).toFloat()
             }
             child.setOnClickListener {
-                controller.run(action)
+                onClick()
                 window.dismiss()
             }
             if (AppPrefs.menu_icon.get()) {
-                icon.setImageDrawable(iconManager[action])
+                icon.setImageDrawable(iconDrawable)
             } else {
                 icon.visibility = View.GONE
             }
-            name.text = action.toString(array)
+            name.text = label
             val params = GridLayout.LayoutParams(
                 GridLayout.spec(GridLayout.UNDEFINED),
                 GridLayout.spec(GridLayout.UNDEFINED, 1f)
@@ -88,6 +95,18 @@ class MenuWindow(context: ThemeActivity, actionList: ActionList, controller: Act
             params.width = 0
             params.height = GridLayout.LayoutParams.WRAP_CONTENT
             layout.addView(child, params)
+        }
+
+        for (action in actionList) {
+            addMenuItem(iconManager[action], action.toString(array)) {
+                controller.run(action)
+            }
+        }
+        addMenuItem(
+            context.getDrawable(R.drawable.ic_search_white_24dp),
+            context.getString(R.string.menu_search_engine)
+        ) {
+            showSearchEngineDialog(context)
         }
         if (AppPrefs.fullscreen.get()) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
@@ -103,6 +122,53 @@ class MenuWindow(context: ThemeActivity, actionList: ActionList, controller: Act
                     View.SYSTEM_UI_FLAG_FULLSCREEN or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY)
             }
         }
+    }
+
+    private fun showSearchEngineDialog(context: ThemeActivity) {
+        val moshi = (context.applicationContext as BrowserApplication).moshi
+        val manager = SearchUrlManager(context, moshi)
+        val providers = SearchSuggestProviders(manager.load())
+        if (providers.size == 0) {
+            // searchUrl.json missing/corrupt: fall back to the built-in defaults,
+            // same seeding as AppData on first launch. Persisted on selection.
+            val urls = context.resources.getStringArray(R.array.default_search_url)
+            val titles = context.resources.getStringArray(R.array.default_search_url_name)
+            val colors = context.resources.getIntArray(R.array.default_search_url_color)
+            for (i in urls.indices) {
+                providers.add(SearchUrl(titles[i], urls[i], colors[i]))
+            }
+        }
+        if (providers.size == 0) {
+            Toast.makeText(context, R.string.search_engine_error, Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        // The engine actually used for searches is AppPrefs.search_url; mark that
+        // one, falling back to the stored selectedId if it matches no entry.
+        val currentUrl = AppPrefs.search_url.get()
+        var checkedIndex = providers.items.indexOfFirst { it.url == currentUrl }
+        if (checkedIndex < 0) {
+            checkedIndex = providers.getSelectedIndex()
+        }
+
+        val titles = providers.items.map { it.title }.toTypedArray()
+        AlertDialog.Builder(context)
+            .setTitle(R.string.menu_search_engine)
+            .setSingleChoiceItems(titles, checkedIndex) { dialog, which ->
+                val selected = providers[which]
+                providers.selectedId = selected.id
+                manager.save(providers.toSettings())
+                AppPrefs.search_url.set(selected.url)
+                AppPrefs.commit(context, AppPrefs.search_url)
+                Toast.makeText(
+                    context,
+                    context.getString(R.string.search_engine_switched, selected.title),
+                    Toast.LENGTH_SHORT
+                ).show()
+                dialog.dismiss()
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
     }
 
     fun show(root: View, @Suppress("UNUSED_PARAMETER") gravity: Int) {

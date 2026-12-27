@@ -298,6 +298,8 @@
     <string name="suggest_histories">显示历史记录</string>
     <string name="suggest_bookmarks">显示书签</string>
     <string name="search_engine_error">未找到搜索引擎</string>
+    <string name="menu_search_engine">搜索引擎</string>
+    <string name="search_engine_switched">已切换到 %1$s</string>
     <string name="permission_request">权限请求</string>
     <string name="permission_request_mes">%1$s\n\n想要使用：\n\n%2$s</string>
     <string name="camera">相机</string>
