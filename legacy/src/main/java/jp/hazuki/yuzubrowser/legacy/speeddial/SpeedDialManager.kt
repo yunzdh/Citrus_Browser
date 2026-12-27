@@ -21,6 +21,9 @@ import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
 import jp.hazuki.yuzubrowser.core.android.utils.calcImageHash
 import jp.hazuki.yuzubrowser.core.utility.utils.ImageUtils
 import jp.hazuki.yuzubrowser.legacy.R
@@ -81,6 +84,36 @@ class SpeedDialManager(val context: Context) {
                 return time
             }
         }
+
+    // Add a home shortcut unless the same URL is already there.
+    // isFavicon=true lets the real site icon replace the letter icon later.
+    @Synchronized
+    fun addIfAbsent(url: String, title: String): Boolean {
+        if (!checkUrl(url)) return false
+        if (indexData.any { it.url == url }) return false
+        update(SpeedDial(url, title, WebIcon.createIcon(letterIcon(title)), true))
+        return true
+    }
+
+    private fun letterIcon(title: String): Bitmap {
+        val colors = intArrayOf(
+            0xFF306EFF.toInt(), 0xFF008373.toInt(), 0xFFFB7299.toInt(),
+            0xFF11AB60.toInt(), 0xFFF2994A.toInt(), 0xFF9B51E0.toInt()
+        )
+        val size = 200
+        val bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bitmap)
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+        paint.color = colors[(title.hashCode() and Int.MAX_VALUE) % colors.size]
+        canvas.drawCircle(size / 2f, size / 2f, size / 2f, paint)
+        paint.color = Color.WHITE
+        paint.textSize = size * 0.42f
+        paint.textAlign = Paint.Align.CENTER
+        val letter = title.firstOrNull()?.toString() ?: ""
+        val y = size / 2f - (paint.descent() + paint.ascent()) / 2f
+        canvas.drawText(letter, size / 2f, y, paint)
+        return bitmap
+    }
 
     fun update(speedDial: SpeedDial) {
         if (speedDial.id >= 0) {

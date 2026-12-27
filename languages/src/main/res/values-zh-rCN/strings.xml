@@ -294,6 +294,7 @@
     <string name="read_it_later">稍后阅读</string>
     <string name="navigate_lock">导航锁定</string>
     <string name="add_to_top">添加至顶部</string>
+    <string name="add_to_home_page">添加到主页</string>
     <string name="load_image">加载图像</string>
     <string name="suggest_histories">显示历史记录</string>
     <string name="suggest_bookmarks">显示书签</string>

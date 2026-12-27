@@ -27,6 +27,9 @@ const val INTENT_EXTRA_MODE_ORIENTATION = "$INTENT_EXTRA_PREFIX.orientation"
 
 const val BROADCAST_ACTION_NOTIFY_CHANGE_WEB_STATE = "jp.hazuki.yuzubrowser.adblock.broadcast.update.browser.webState"
 
+// Payload: BROADCAST_ACTION_ADD_TO_HOME_PAGE + '\u0000' + url + '\u0000' + title
+const val BROADCAST_ACTION_ADD_TO_HOME_PAGE = "jp.hazuki.yuzubrowser.broadcast.addToHomePage"
+
 const val PREFERENCE_FILE_NAME = "main_preference"
 
 const val INTENT_EXTRA_OPENABLE = "jp.hazuki.yuzubrowser.BrowserActivity.extra.EXTRA_OPENABLE"

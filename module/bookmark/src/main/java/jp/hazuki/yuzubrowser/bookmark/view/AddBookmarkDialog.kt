@@ -31,6 +31,7 @@ import jp.hazuki.yuzubrowser.bookmark.item.BookmarkFolder
 import jp.hazuki.yuzubrowser.bookmark.item.BookmarkItem
 import jp.hazuki.yuzubrowser.bookmark.repository.BookmarkManager
 import jp.hazuki.yuzubrowser.core.eventbus.LocalEventBus
+import jp.hazuki.yuzubrowser.ui.BROADCAST_ACTION_ADD_TO_HOME_PAGE
 import jp.hazuki.yuzubrowser.ui.BROADCAST_ACTION_NOTIFY_CHANGE_WEB_STATE
 import jp.hazuki.yuzubrowser.ui.extensions.toPunyCodeUrl
 import jp.hazuki.yuzubrowser.ui.settings.AppPrefs
@@ -49,6 +50,7 @@ abstract class AddBookmarkDialog<S : BookmarkItem, T>(
     protected val folderTextView: TextView
     protected val folderButton: SpinnerButton
     protected val addToTopCheckBox: CheckBox
+    protected val addToHomeCheckBox: CheckBox
     protected var mOnClickListener: DialogInterface.OnClickListener? = null
     protected val mManager: BookmarkManager = manager ?: BookmarkManager.getInstance(context)
     protected lateinit var mParent: BookmarkFolder
@@ -60,6 +62,7 @@ abstract class AddBookmarkDialog<S : BookmarkItem, T>(
         folderTextView = view.findViewById(R.id.folderTextView)
         folderButton = view.findViewById(R.id.folderButton)
         addToTopCheckBox = view.findViewById(R.id.addToTopCheckBox)
+        addToHomeCheckBox = view.findViewById(R.id.addToHomeCheckBox)
 
         initView(view, title, url)
 
@@ -91,6 +94,7 @@ abstract class AddBookmarkDialog<S : BookmarkItem, T>(
             folderTextView.visibility = View.GONE
             folderButton.visibility = View.GONE
             addToTopCheckBox.visibility = View.GONE
+            addToHomeCheckBox.visibility = View.GONE
         }
     }
 
@@ -120,7 +124,8 @@ abstract class AddBookmarkDialog<S : BookmarkItem, T>(
                 return@setOnClickListener
             }
 
-            val item = makeItem(mItem, title.toString(), url.toString().toPunyCodeUrl())
+            val punyUrl = url.toString().trim { it <= ' ' }.toPunyCodeUrl()
+            val item = makeItem(mItem, title.toString(), punyUrl)
             if (item != null) {
                 if (addToTopCheckBox.isChecked)
                     mManager.addFirst(mParent, item)
@@ -132,6 +137,11 @@ abstract class AddBookmarkDialog<S : BookmarkItem, T>(
             }
 
             if (mManager.save()) {
+                if (mItem == null && addToHomeCheckBox.isChecked) {
+                    LocalEventBus.getDefault().notify(
+                        BROADCAST_ACTION_ADD_TO_HOME_PAGE + '\u0000' + punyUrl + '\u0000' + title.toString()
+                    )
+                }
                 Toast.makeText(mDialog.context, R.string.succeed, Toast.LENGTH_SHORT).show()
                 mOnClickListener?.onClick(mDialog, DialogInterface.BUTTON_POSITIVE)
                 LocalEventBus.getDefault().notify(BROADCAST_ACTION_NOTIFY_CHANGE_WEB_STATE)

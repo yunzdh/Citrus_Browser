@@ -85,6 +85,7 @@ import jp.hazuki.yuzubrowser.legacy.gesture.GestureManager
 import jp.hazuki.yuzubrowser.legacy.menuwindow.MenuWindow
 import jp.hazuki.yuzubrowser.legacy.readitlater.readItLater
 import jp.hazuki.yuzubrowser.legacy.settings.data.AppData
+import jp.hazuki.yuzubrowser.legacy.speeddial.SpeedDialManager
 import jp.hazuki.yuzubrowser.legacy.tab.BrowserTabManager
 import jp.hazuki.yuzubrowser.legacy.tab.TabListLayout
 import jp.hazuki.yuzubrowser.legacy.tab.UiTabManager
@@ -1723,9 +1724,15 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
     }
 
     private fun onNotifyEvent(id: String) {
-        when (id) {
-            BROADCAST_ACTION_UPDATE_AD_BLOCK_DATA -> webClient.updateAdBlockList()
-            BROADCAST_ACTION_NOTIFY_CHANGE_WEB_STATE -> notifyChangeWebState()
+        when {
+            id == BROADCAST_ACTION_UPDATE_AD_BLOCK_DATA -> webClient.updateAdBlockList()
+            id == BROADCAST_ACTION_NOTIFY_CHANGE_WEB_STATE -> notifyChangeWebState()
+            id.startsWith(BROADCAST_ACTION_ADD_TO_HOME_PAGE) -> {
+                val parts = id.split('\u0000', limit = 3)
+                if (parts.size == 3) {
+                    SpeedDialManager(applicationContext).addIfAbsent(parts[1], parts[2])
+                }
+            }
         }
     }
 

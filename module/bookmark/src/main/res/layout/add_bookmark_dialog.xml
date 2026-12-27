@@ -78,4 +78,11 @@
         android:text="@string/add_to_top"
         android:layout_marginTop="4dp"/>
 
+    <CheckBox
+        android:id="@+id/addToHomeCheckBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/add_to_home_page"
+        android:layout_marginTop="4dp"/>
+
 </LinearLayout>
