@@ -54,11 +54,14 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x ./gradlew
 
+      # --no-parallel: parallel kapt across modules races in the old
+      # DataBinding processor loading SDK api-versions.xml
+      # ("Stream closed" in :module:adblock:kaptDebugKotlin, run #43).
       - name: Build debug APK
-        run: ./gradlew assembleDebug --stacktrace --no-daemon
+        run: ./gradlew assembleDebug --stacktrace --no-daemon --no-parallel
 
       - name: Run unit tests
-        run: ./gradlew testDebugUnitTest --stacktrace --no-daemon
+        run: ./gradlew testDebugUnitTest --stacktrace --no-daemon --no-parallel
         continue-on-error: true
 
       - name: Upload APK
@@ -119,7 +122,7 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: ./gradlew assembleRelease --stacktrace --no-daemon
+        run: ./gradlew assembleRelease --stacktrace --no-daemon --no-parallel
 
       - uses: actions/upload-artifact@v4
         with:
