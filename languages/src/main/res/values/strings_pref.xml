@@ -306,6 +306,14 @@
     <string name="pref_speeddial_column_landscape">Number of columns in landscape mode</string>
     <string name="pref_speeddial_column_max_width">Maximum column width</string>
     <string name="pref_speeddial_dark_theme">Use dark theme</string>
+    <string name="pref_home_background">Home background</string>
+    <string name="pref_home_background_custom">Custom image set</string>
+    <string name="pref_home_background_default">Default</string>
+    <string name="pref_home_background_choose">Choose image</string>
+    <string name="pref_home_background_reset">Restore default</string>
+    <string name="pref_home_background_saved">Home background updated</string>
+    <string name="pref_home_background_cleared">Home background restored to default</string>
+    <string name="pref_home_background_failed">Could not load that image</string>
 
     <string name="pref_double_tap_flick_settings">Double tap with flick settings</string>
     <string name="pref_double_tap_flick_enable">Enable double tap with flick</string>

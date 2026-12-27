@@ -54,6 +54,26 @@ class SpeedDialHtml(context: Context) {
     val logo: WebResourceResponse
         get() = WebResourceResponse("image/webp", null, context.resources.openRawResource(R.raw.speeddial_logo))
 
+    val background: WebResourceResponse?
+        get() = HomeBackground.response(context)
+
+    // Full-screen photo with a soft overlay so the frosted search box
+    // and shortcut labels stay readable on any image.
+    private fun homeBackgroundCss(dark: Boolean): String {
+        val overlay = if (dark) "rgba(0,0,0,.38)" else "rgba(255,255,255,.38)"
+        val nameColor = if (dark) "#fff" else "#333"
+        val shadow = if (dark) "0 1px 6px rgba(0,0,0,.8)" else "0 1px 6px rgba(255,255,255,.9)"
+        return "body{background-image:url(\"yun:speeddial/background?v=" +
+                HomeBackground.lastModified(context) +
+                "\");background-size:cover;background-position:center;background-repeat:no-repeat;background-attachment:fixed}" +
+                "body::before{content:\"\";position:fixed;inset:0;background:" + overlay +
+                ";pointer-events:none;z-index:0}" +
+                ".outer,.linkBox{position:relative;z-index:1}" +
+                ".name{color:" + nameColor + ";text-shadow:" + shadow + "}" +
+                ".logo{mix-blend-mode:normal;filter:drop-shadow(" + shadow + ")}" +
+                ".search{background-color:rgba(255,255,255,.65)}"
+    }
+
     val customCss: WebResourceResponse
         get() {
             val builder = StringBuilder(400)
@@ -88,8 +108,13 @@ class SpeedDialHtml(context: Context) {
                 builder.append(".name{font-size:").append(getFontSize(fontSize)).append("}")
             }
 
-            if (AppPrefs.speeddial_dark_theme.get()) {
+            val dark = AppPrefs.speeddial_dark_theme.get()
+            if (dark) {
                 builder.append(DARK_THEME)
+            }
+
+            if (HomeBackground.exists(context)) {
+                builder.append(homeBackgroundCss(dark))
             }
 
             when (AppPrefs.speeddial_layout.get()) {
