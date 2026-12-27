@@ -34,6 +34,19 @@ jobs:
         with:
           packages: "platforms;android-30 build-tools;30.0.3 platform-tools"
 
+      # AGP 4.1.2 DataBinding compiler reads
+      # $ANDROID_HOME/platform-tools/api/api-versions.xml and falls back
+      # to a bundled jar resource when missing. Current platform-tools
+      # (37.x) no longer ships that file, and the jar-resource fallback
+      # intermittently dies with "Stream closed" in kapt tasks
+      # (runs #43/#45). Restore the file from the android-30 platform.
+      - name: Restore api-versions.xml for DataBinding
+        run: |
+          mkdir -p "$ANDROID_HOME/platform-tools/api"
+          cp "$ANDROID_HOME/platforms/android-30/data/api-versions.xml" \
+             "$ANDROID_HOME/platform-tools/api/api-versions.xml"
+          ls -l "$ANDROID_HOME/platform-tools/api/api-versions.xml"
+
       # Gradle 6.5 + AGP 4.1.2：构建必须用 JDK 11（17+ 会失败）
       - name: Set up JDK 11 (for Gradle build)
         uses: actions/setup-java@v4
@@ -103,6 +116,14 @@ jobs:
       - uses: android-actions/setup-android@v3
         with:
           packages: "platforms;android-30 build-tools;30.0.3 platform-tools"
+
+      # Same api-versions.xml restore as the build job (see above).
+      - name: Restore api-versions.xml for DataBinding
+        run: |
+          mkdir -p "$ANDROID_HOME/platform-tools/api"
+          cp "$ANDROID_HOME/platforms/android-30/data/api-versions.xml" \
+             "$ANDROID_HOME/platform-tools/api/api-versions.xml"
+          ls -l "$ANDROID_HOME/platform-tools/api/api-versions.xml"
 
       - uses: actions/setup-java@v4
         with:
