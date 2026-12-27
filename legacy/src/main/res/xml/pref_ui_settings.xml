@@ -35,11 +35,6 @@
         android:title="@string/theme_management"
         app:iconSpaceReserved="false" />
 
-    <Preference
-        android:key="home_background"
-        android:title="@string/pref_home_background"
-        app:iconSpaceReserved="false" />
-
     <jp.hazuki.yuzubrowser.ui.preference.StrToIntListPreference
         android:key="web_theme"
         android:title="@string/pref_web_theme_mode"

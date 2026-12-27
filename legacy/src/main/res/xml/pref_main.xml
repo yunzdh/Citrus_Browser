@@ -44,6 +44,11 @@
         app:iconSpaceReserved="false" />
 
     <Preference
+        android:key="fragment_custom"
+        android:title="@string/pref_custom"
+        app:iconSpaceReserved="false" />
+
+    <Preference
         android:key="fragment_speseddial"
         android:title="@string/pref_speed_dial_setting"
         app:iconSpaceReserved="false" />

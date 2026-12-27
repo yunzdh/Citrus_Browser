@@ -40,38 +40,58 @@ object HomeBackground {
 
     /** Decode, downscale, apply EXIF rotation and save as JPEG. Returns success. */
     fun save(context: Context, uri: Uri): Boolean {
+        var bitmap: Bitmap? = null
         return try {
-            val resolver = context.contentResolver
-            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-            resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
-                ?: return false
-            if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return false
-
-            var sample = 1
-            while (bounds.outWidth / (sample * 2) >= MAX_SIZE ||
-                bounds.outHeight / (sample * 2) >= MAX_SIZE
-            ) {
-                sample *= 2
-            }
-            val options = BitmapFactory.Options().apply { inSampleSize = sample }
-            var bitmap = resolver.openInputStream(uri)?.use {
-                BitmapFactory.decodeStream(it, null, options)
-            } ?: return false
-
-            bitmap = rotateIfNeeded(context, uri, bitmap)
+            bitmap = decode(context, uri) ?: return false
             bitmap = scaleDown(bitmap)
 
             val target = file(context)
             val temp = File(context.filesDir, "$FILE_NAME.tmp")
-            FileOutputStream(temp).use { out ->
-                if (!bitmap.compress(Bitmap.CompressFormat.JPEG, 85, out)) return false
+            val written = FileOutputStream(temp).use { out ->
+                bitmap.compress(Bitmap.CompressFormat.JPEG, 85, out)
+            }
+            if (!written) {
+                temp.delete()
+                return false
             }
             if (target.exists()) target.delete()
-            temp.renameTo(target)
+            if (!temp.renameTo(target)) {
+                temp.delete()
+                return false
+            }
+            true
         } catch (e: Exception) {
             e.printStackTrace()
             false
+        } catch (e: OutOfMemoryError) {
+            e.printStackTrace()
+            false
+        } finally {
+            bitmap?.recycle()
         }
+    }
+
+    private fun decode(context: Context, uri: Uri): Bitmap? {
+        val resolver = context.contentResolver
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        // decodeStream with inJustDecodeBounds returns null by design and
+        // only fills bounds; do not treat that null as a failure. (This
+        // was the bug: every picked image reported "load failed".)
+        val boundsStream = resolver.openInputStream(uri) ?: return null
+        boundsStream.use { BitmapFactory.decodeStream(it, null, bounds) }
+        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
+
+        var sample = 1
+        while (bounds.outWidth / (sample * 2) >= MAX_SIZE ||
+            bounds.outHeight / (sample * 2) >= MAX_SIZE
+        ) {
+            sample *= 2
+        }
+        val options = BitmapFactory.Options().apply { inSampleSize = sample }
+        val bitmap = resolver.openInputStream(uri)?.use {
+            BitmapFactory.decodeStream(it, null, options)
+        } ?: return null
+        return rotateIfNeeded(context, uri, bitmap)
     }
 
     private fun scaleDown(bitmap: Bitmap): Bitmap {

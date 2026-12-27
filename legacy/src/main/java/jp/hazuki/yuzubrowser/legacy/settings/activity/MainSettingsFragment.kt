@@ -84,6 +84,13 @@ class MainSettingsFragment : YuzuPreferenceFragment() {
             openFragment(ActionSettingsFragment())
             true
         }
+        findPreference<Preference>("fragment_custom")!!.setOnPreferenceClickListener {
+            parentFragmentManager.beginTransaction()
+                .replace(R.id.container, HomeCustomFragment())
+                .addToBackStack("fragment_custom")
+                .commit()
+            true
+        }
         findPreference<Preference>("fragment_speseddial")!!.setOnPreferenceClickListener {
             openFragment(SpeeddialFragment())
             true
