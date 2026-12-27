@@ -42,9 +42,7 @@ class SaveScreenshotSingleAction : SingleAction, Parcelable {
                         if (reader.peek() != JsonReader.Token.NUMBER) return
                         mSsType = reader.nextInt()
                     }
-                    FIELD_NAME_SAVE_FOLDER -> {
-                        if (reader.peek() != JsonReader.Token.STRING) return
-                    }
+                    FIELD_NAME_SAVE_FOLDER -> reader.skipValue()
                     else -> reader.skipValue()
                 }
             }

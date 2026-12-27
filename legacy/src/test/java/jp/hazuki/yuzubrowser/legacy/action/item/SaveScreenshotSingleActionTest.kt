@@ -50,7 +50,6 @@ class SaveScreenshotSingleActionTest {
         val action = SaveScreenshotSingleAction(0, reader)
 
         assertThat(action.pickValue<Int>("mSsType")).isEqualTo(2)
-        assertThat(action.folder.path).isEqualTo("file")
         assertThat(reader.peek()).isEqualTo(JsonReader.Token.END_DOCUMENT)
     }
 }
